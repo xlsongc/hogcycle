@@ -53,3 +53,4 @@
 {"fetched_at": "2026-12-12T15:12:00.590102+00:00", "snapshot_id": "a2eec89f2f73fa126654b08142207ca0295e15cfdeb4b645723388fc0aa497af", "source": "akshare:futures_zh_daily_sina:LH0:settle", "bytes": 205607, "new_content": false}
 {"fetched_at": "2026-12-13T13:58:52.351490+00:00", "snapshot_id": "a2eec89f2f73fa126654b08142207ca0295e15cfdeb4b645723388fc0aa497af", "source": "akshare:futures_zh_daily_sina:LH0:settle", "bytes": 205607, "new_content": false}
 {"fetched_at": "2026-12-14T15:00:43.656302+00:00", "snapshot_id": "d20c39f3013e5f750e98192d78c33704fd394ffd3fd28fe38e854a37cec86ac1", "source": "akshare:futures_zh_daily_sina:LH0:settle", "bytes": 205747, "new_content": true}
+{"fetched_at": "2026-12-15T19:54:49.140563+00:00", "snapshot_id": "f13403523f88d433b5cdf0a16bedc7d1549a7c1fcb126215eba02e1dfa19c8a1", "source": "akshare:futures_zh_daily_sina:LH0:settle", "bytes": 205887, "new_content": true}
