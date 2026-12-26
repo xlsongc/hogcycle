@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Bitemporal data warehouse for the China hog cycle (猪周期)"
 requires-python = ">=3.11"
 dependencies = [
-    "akshare>=1.18",
+    "akshare==1.20.97",  # exact: a rename upstream stopped eight series (ADR-0042)
     "duckdb>=1.0",
     "jsonschema>=4.18",  # every export is validated against contracts/ (ADR-0024)
     "openpyxl>=3.1",  # the 农业农村部 joint release ships as .xlsx

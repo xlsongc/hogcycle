@@ -13,8 +13,8 @@ primary publisher through `collectors/moa.py`. Convenience is a reason to use
 a wrapper, never a reason to accept whose copy it reads. See docs/adr/0013.
 
 Keeping it behind the Adapter protocol also keeps the blast radius small:
-akshare renames columns between releases, and when it does, only this file
-changes.
+akshare renames columns and functions between releases, and when it does,
+only this file changes.
 
 Note what this adapter deliberately does *not* do: it never guesses which
 column is which. Column names come from `spec.extract`, and a mismatch raises
@@ -46,6 +46,16 @@ _last_call = 0.0
 _TIMEOUT_S = 60
 
 
+# Functions akshare has renamed since the config named them. The config keeps
+# the first name because `spec.source` is built from it: a new one would make
+# every older snapshot read as another publisher's (docs/adr/0042). Add a line
+# only after comparing the new function's values with silver.
+RENAMED = {
+    "index_hog_spot_price": "futures_hog_spot_price",  # 1.20.45
+    "stock_zh_a_daily": "stock_zh_a_hist_sina",  # 1.20.46
+}
+
+
 def _throttle() -> None:
     global _last_call
     wait = _MIN_INTERVAL_S - (time.monotonic() - _last_call)
@@ -71,7 +81,8 @@ class AkshareAdapter:
         import akshare as ak
 
         call = {k: str(v) if isinstance(v, int) else v for k, v in spec.call.items()}
-        fn = getattr(ak, call.pop("fn"))
+        name = call.pop("fn")
+        fn = getattr(ak, RENAMED.get(name, name))
         _throttle()
         # akshare's requests carry no timeout, so an unreachable host hangs a
         # socket until the OS gives up: on 2026-10-12 every 玄田 call from the

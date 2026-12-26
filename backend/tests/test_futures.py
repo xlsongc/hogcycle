@@ -106,42 +106,57 @@ def table(code: str) -> pd.DataFrame:
     )
 
 
-def test_a_month_sina_has_nothing_for_is_not_listed(spec, monkeypatch):
+LISTED = ["LH2611", "LH2701", "LH2703", "LH2705", "LH2707", "LH2709"]
+
+
+def curve_when(monkeypatch, spec, listed, error, **kw):
+    """Fetch on 2026-10-20 with only `listed` answering and `error` for the rest."""
     import akshare as ak
 
     def answer(symbol):
-        if symbol in ("LH2611", "LH2701"):
+        if symbol in listed:
             return table(symbol)
-        raise ValueError("Length mismatch: Expected axis has 0 elements")
+        raise error
 
     monkeypatch.setattr(ak, "futures_zh_daily_sina", answer)
     monkeypatch.setattr("hogcycle.collectors.futures._throttle", lambda: None)
-    got = FuturesCurveAdapter(today=lambda: D(2026, 10, 20)).fetch(spec)
-    assert sorted(got["contracts"]) == ["LH2611", "LH2701"]
+    adapter = FuturesCurveAdapter(today=lambda: D(2026, 10, 20), **kw)
+    return sorted(adapter.fetch(spec)["contracts"])
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        # What akshare said for one unlisted contract, in the order it said it.
+        ValueError("Length mismatch: Expected axis has 0 elements"),
+        KeyError("None of [Index(['date', 'open'])] are in the [columns]"),
+        ValueError("未获取到 LH2711 的日频数据，请检查合约代码是否正确"),
+    ],
+)
+def test_a_month_past_the_last_contract_is_not_listed_whatever_the_error_says(
+    spec, monkeypatch, error
+):
+    assert curve_when(monkeypatch, spec, LISTED, error) == LISTED
 
 
 def test_no_contract_at_all_fails_rather_than_an_empty_curve(spec, monkeypatch):
-    import akshare as ak
-
-    def nothing(symbol):
-        raise ValueError("Length mismatch: Expected axis has 0 elements")
-
-    monkeypatch.setattr(ak, "futures_zh_daily_sina", nothing)
-    monkeypatch.setattr("hogcycle.collectors.futures._throttle", lambda: None)
-    with pytest.raises(ValueError, match="no LH contract listed"):
-        FuturesCurveAdapter(today=lambda: D(2026, 10, 20)).fetch(spec)
+    with pytest.raises(ValueError, match="0 contracts from LH2610 on"):
+        curve_when(monkeypatch, spec, [], ValueError("could not convert 'abc'"))
 
 
-def test_another_error_is_not_mistaken_for_an_unlisted_month(spec, monkeypatch):
-    import akshare as ak
+def test_a_contract_that_must_be_listed_and_is_silent_fails(spec, monkeypatch):
+    hole = [c for c in LISTED if c != "LH2703"] + ["LH2711"]
+    with pytest.raises(ValueError, match="no answer for LH2703"):
+        curve_when(monkeypatch, spec, hole, ValueError("empty"))
+    # Five of six: the far end went quiet, which is not the same as unlisted.
+    with pytest.raises(ValueError, match="5 contracts from LH2610 on"):
+        curve_when(monkeypatch, spec, LISTED[:-1], ValueError("empty"))
 
-    def broken(symbol):
-        raise ValueError("could not convert string to float: 'abc'")
 
-    monkeypatch.setattr(ak, "futures_zh_daily_sina", broken)
-    monkeypatch.setattr("hogcycle.collectors.futures._throttle", lambda: None)
-    with pytest.raises(ValueError, match="could not convert"):
-        FuturesCurveAdapter(today=lambda: D(2026, 10, 20)).fetch(spec)
+def test_expired_contracts_do_not_stand_in_for_missing_live_ones(spec, monkeypatch):
+    listed = ["LH2607", "LH2609", *LISTED[:-1]]
+    with pytest.raises(ValueError, match="5 contracts from LH2610 on"):
+        curve_when(monkeypatch, spec, listed, ValueError("empty"), back=3)
 
 
 class Serves(FuturesCurveAdapter):

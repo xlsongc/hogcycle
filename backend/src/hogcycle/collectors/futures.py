@@ -9,9 +9,10 @@ expectation, never ours, and it is kept off the wall like the equities.
 The exchange's own endpoint refuses this network, so the settles come from
 Sina's copy, one request per contract. A contract is listed for about a
 year before its delivery month, in odd months, so each run asks for the
-odd months from this one onward. A month Sina has nothing for is not
-listed yet. A run that finds no contract at all fails: an empty curve is
-the silent failure this project exists to prevent.
+odd months from this one onward. Which of them are listed is told by their
+places, never by akshare's error text, which changed twice in three weeks
+(docs/adr/0042): listed contracts are one unbroken run of months, and from
+this month on there are always at least as many as contract months in a year.
 
 Every settle is one observation: obs_date is the end of the contract's
 delivery month, the value that day's settle, and `published_on` its trading
@@ -21,14 +22,15 @@ since the contract listed, not only the days it was collected. That history
 is what lets the market be checked: what it priced a month at, months
 ahead, against where the contract finished (gold/market.py).
 
-A daily run asks for the contracts not yet delivered. A backfill asks for
-expired ones too (`back`); Sina still serves them, back to LH2109, the
-first.
+A daily run also asks for the contract that expired last (`back`), so a gap
+over a month end does not lose its final days. A backfill goes further; Sina
+still serves every contract back to LH2109, the first.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+import logging
 import socket
 from collections.abc import Callable
 from typing import Any
@@ -37,10 +39,7 @@ from ..contracts.schema import Observation
 from ..registry.spec import IndicatorSpec
 from .akshare import _TIMEOUT_S, _throttle
 
-# akshare's answer for a contract Sina does not list: an empty table, which
-# it fails to label. Anything else is a real failure and propagates.
-_NOT_LISTED = "Length mismatch"
-
+log = logging.getLogger("hogcycle")
 
 def _month_end(year: int, month: int) -> dt.date:
     return dt.date(year + month // 12, month % 12 + 1, 1) - dt.timedelta(days=1)
@@ -63,6 +62,24 @@ def contracts_from(
         if m in months:
             out.append((f"{product}{y % 100:02d}{m:02d}", y, m))
     return out
+
+
+def check_unbroken(
+    asked: list[str], answered: set[str], from_code: str, at_least: int
+) -> None:
+    """Raise if a contract that must be listed did not answer: one between two
+    that did, or any that leaves fewer than `at_least` from `from_code` on."""
+    live = [c for c in asked if c in answered and c >= from_code]
+    last = max(answered, default="")
+    holes = [c for c in asked if c not in answered and min(answered, default="") < c < last]
+    if not holes and len(live) >= at_least:
+        return
+    silent = [c for c in asked if c not in answered]
+    raise ValueError(
+        f"no answer for {', '.join(holes or silent)}: {len(live)} contracts from "
+        f"{from_code} on answered ({', '.join(live) or 'none'}), and at least "
+        f"{at_least} in an unbroken run are always listed"
+    )
 
 
 class FuturesCurveAdapter:
@@ -89,25 +106,25 @@ class FuturesCurveAdapter:
         try:
             start = _months_before(self.today(), self.back)
             span = self.ahead + self.back
-            for code, _, _ in contracts_from(start, product, months, span):
+            asked = [c for c, _, _ in contracts_from(start, product, months, span)]
+            for code in asked:
                 _throttle()
                 try:
                     df = ak.futures_zh_daily_sina(symbol=code)
-                except ValueError as exc:
-                    if _NOT_LISTED in str(exc):
-                        continue
-                    raise
+                except (ValueError, KeyError) as exc:
+                    # An answer with no table in it. Whether that is allowed
+                    # depends on the contracts around it, checked below.
+                    log.info("%s: %s has no data: %s", spec.id, code, exc)
+                    continue
                 curve[code] = {
                     "columns": [str(c) for c in df.columns],
                     "records": df.astype(object).where(df.notna(), None).to_dict("records"),
                 }
         finally:
             socket.setdefaulttimeout(previous)
-        if not curve:
-            raise ValueError(
-                f"{spec.id}: no {product} contract listed in the {self.ahead} months "
-                "from today; Sina answered nothing for every one"
-            )
+        today = self.today()
+        this_month = f"{product}{today:%y%m}"
+        check_unbroken(asked, set(curve), this_month, at_least=len(months))
         return {"product": product, "contracts": curve}
 
     def shape(self, payload: Any) -> frozenset[str]:

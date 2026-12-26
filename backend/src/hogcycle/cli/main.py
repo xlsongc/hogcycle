@@ -86,10 +86,10 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--contracts-back",
         type=int,
-        default=0,
+        default=2,
         help="collect: how many months before this one to ask for futures "
-        "contracts too (default 0, the ones not yet delivered; 62 reaches "
-        "LH2109, the first). Expired contracts are history, read once",
+        "contracts too (default 2, the last one to expire, so a gap over a "
+        "month end closes; 62 reaches LH2109, the first)",
     )
     p.add_argument(
         "--fail-on-stale",
