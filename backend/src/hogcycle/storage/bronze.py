@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .atomic import replace_with
+
 
 @dataclass(frozen=True, slots=True)
 class Snapshot:
@@ -51,7 +53,7 @@ class BronzeStore:
         is_new = not blob.exists()
         if is_new:
             blob.parent.mkdir(parents=True, exist_ok=True)
-            blob.write_bytes(body)
+            replace_with(blob, lambda tmp: tmp.write_bytes(body))
 
         manifest = self._manifest_path(indicator)
         manifest.parent.mkdir(parents=True, exist_ok=True)

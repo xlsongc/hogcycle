@@ -26,6 +26,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from ..contracts.schema import SILVER_SCHEMA, Observation
+from .atomic import replace_with
 
 # Columns the schema gained after files were already written. Parquet files are
 # never rewritten, so an old file simply lacks the column; `union_by_name`
@@ -180,7 +181,10 @@ class SilverStore:
         existing = [int(p.stem.split("-")[-1]) for p in part.glob("part-*.parquet")]
         seq = max(existing, default=-1) + 1
         table = pa.Table.from_pylist([o.as_row() for o in changed], schema=SILVER_SCHEMA)
-        pq.write_table(table, part / f"part-{seq:03d}.parquet", compression="zstd")
+        replace_with(
+            part / f"part-{seq:03d}.parquet",
+            lambda tmp: pq.write_table(table, tmp, compression="zstd"),
+        )
         if self._filled:
             self._con = None
         return changed

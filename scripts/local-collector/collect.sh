@@ -61,7 +61,30 @@ if [[ ! -d "$HOME_DIR/.git" ]]; then
 fi
 cd "$HOME_DIR"
 
+has_new_data() {
+  git add data/
+  ! git diff --cached --quiet
+}
+commit_data() {
+  git -c user.name="hogcycle-local" -c user.email="bot@users.noreply.github.com" \
+    commit --quiet -m "$1"
+}
+
+# Finish what a killed run left (ADR-0042). The one of 2026-11-09 died between
+# its fetches and its commit, and a dirty tree stops every pull: the next 47
+# days each failed here before fetching anything. What it left is bronze that
+# may be gone upstream, so it is committed, never stashed or reset. Nothing
+# in this clone holds a git lock for an hour, so an older one is a dead run's.
+find .git -maxdepth 1 -name index.lock -mmin +60 -delete
+if [[ -d .git/rebase-merge || -d .git/rebase-apply ]]; then
+  log "a rebase was interrupted; undoing it"
+  git rebase --abort
+fi
 git checkout --quiet main
+if has_new_data; then
+  commit_data "data: left by an interrupted run (local)"
+  log "committed what an interrupted run left: $(git show --stat --format= | tail -1)"
+fi
 git pull --quiet --rebase origin main
 
 if [[ ! -x .venv/bin/hogcycle ]] || [[ backend/pyproject.toml -nt .venv/.installed ]]; then
@@ -80,13 +103,12 @@ set +e
 status=$?
 set -e
 
-git add data/
-if git diff --cached --quiet; then
+if has_new_data; then
+  commit_data "data: $(date -u +%Y-%m-%d) (local)"
+elif [[ "$(git rev-list --count origin/main..main)" -eq 0 ]]; then
   log "no change today"
   exit "$status"
 fi
-git -c user.name="hogcycle-local" -c user.email="bot@users.noreply.github.com" \
-  commit --quiet -m "data: $(date -u +%Y-%m-%d) (local)"
 
 # The GitHub run may have pushed in the meantime. It writes other series'
 # folders, so a rebase never meets a conflict; three tries cover a race.
