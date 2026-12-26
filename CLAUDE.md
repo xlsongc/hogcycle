@@ -180,7 +180,7 @@ value to suit a unit label.
 # backend (from repo root, with .venv active)
 hogcycle collect                     # all indicators; one failure does not abort the rest
 hogcycle collect --months-back 60    # backfill 农业农村部 editions (default 6)
-hogcycle collect --indicator a,b --weekly-pages 25   # backfill the weekly reports
+hogcycle collect --indicator a,b --weekly-pages 25   # backfill the weekly reports (46 for 猪粮比价)
 hogcycle replay                      # re-parse every bronze snapshot, zero HTTP; indicators on one
                                      # upstream call read each other's (a new series gets its history)
 hogcycle collect --reach anywhere    # what the GitHub run collects
@@ -255,3 +255,4 @@ so you do not have to re-derive them.
 | 0042 | An interrupted local run is finished by the next one; akshare is pinned and its renames are mapped in the adapter; listed futures contracts are told by their places |
 | 0043 | A daily Claude session works the open issues (`docs/runbooks/repair.md`): mechanical faults are fixed and pushed, judgement goes to the owner; the local collector runs main's script |
 | 0044 | The number, the chart, then the words: one order for every single-series view, a chart carries its own controls, one `Segmented` control for every choice, round ticks, the latest value as a tag |
+| 0045 | 猪粮比价 comes from 发改委价格监测中心's own weekly report (`ndrc_weekly`), dated, from 2017; the mirror agreed on all 309 shared weeks |

@@ -77,3 +77,10 @@ again for a readable primary for the weekly ratio (发改委 text releases on
 中国价格信息网 or 发改委's own site, or another official channel carrying the
 same figure). With one in hand, that is B with the new source; without one,
 put A to the owner again before 12-31.
+
+## Settled (2026-12-26)
+
+**B, with the new source, and nothing left to renew.** 发改委价格监测中心's own
+site carries the weekly report as a readable table, from 2017-09-20 to today.
+It agrees with the mirror on all 309 weeks they share. `hog_corn_ratio` is
+collected from it, dated, and its acknowledgement is removed (ADR-0045).
