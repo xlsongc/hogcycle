@@ -1,0 +1,177 @@
+/* A chart and the controls it carries (docs/adr/0044): the card, the row
+   above the plot, the row below it, and the segmented control every choice
+   on the site is made with. */
+
+/* ---------- one choice among a few ---------- */
+
+.seg-field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.seg {
+  display: inline-flex;
+  max-width: 100%;
+  padding: 2px;
+  gap: 1px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--chip);
+  border-radius: 8px;
+}
+
+.seg::-webkit-scrollbar {
+  display: none;
+}
+
+.seg button {
+  flex: none;
+  padding: 5px 11px;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  border-radius: var(--r-sm);
+  white-space: nowrap;
+}
+
+.seg button:hover {
+  color: var(--ink);
+}
+
+/* Raised and heavier rather than tinted, so the choice reads in greyscale. */
+.seg button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 650;
+  background: var(--seg-on);
+  box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-1);
+}
+
+.seg button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* A control that reads as a link: an undo, a second way to look. */
+button.link-button {
+  padding: 0;
+  color: var(--ink-2);
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-decoration-color: var(--axis);
+  text-underline-offset: 3px;
+}
+
+button.link-button:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.overlay-head .link-button {
+  margin-left: auto;
+}
+
+/* ---------- the card ---------- */
+
+.chart-card {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+/* What is drawn on the left, the time range on the right. */
+.chart-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+}
+
+.chart-card > .chart-bar {
+  padding: 14px 18px 8px;
+}
+
+/* Everything keeps left but the time range. */
+.chart-bar > .range-control,
+.chart-card > .chart-bar > :last-child:not(:first-child) {
+  margin-left: auto;
+}
+
+.chart-note {
+  margin: 0;
+  padding: 0 18px 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.chart-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 6px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--grid);
+}
+
+/* ---------- the day a page stands on (docs/adr/0025) ---------- */
+
+.as-of {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+/* On a past day the control says so, across the page's whole width: every
+   number below it is that day's. */
+.as-of.on {
+  flex-basis: 100%;
+  padding: 10px 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--ink);
+  border-radius: var(--r-md);
+}
+
+/* A page's name, and what scopes the whole page at the far end. */
+.head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin: 0 0 10px;
+}
+
+.head-row h1 {
+  margin: 0;
+}
+
+/* ---------- a section's heading with a way on ---------- */
+
+.section-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 20px;
+}
+
+.section-aside {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.section-aside a {
+  text-decoration: none;
+}
+
+.section-aside a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}

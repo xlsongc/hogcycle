@@ -13,7 +13,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Cycle } from "@/lib/cycles";
 import { echarts } from "./base/echarts";
-import { fmt, slotColor } from "./base/theme";
+import { fmt, fmtTick, slotColor } from "./base/theme";
 import { NUM_PX, cssVar, labelPx, chartFont } from "./base/ink";
 import { unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
@@ -115,7 +115,7 @@ export function CycleChart({ cycles, horizon, indexed, unit, locale }: Props) {
               color: muted,
               fontSize: NUM_PX,
               fontFamily: chartFont(),
-              formatter: (v: number) => fmt(v, yUnit, locale),
+              formatter: (v: number) => fmtTick(v, locale),
             },
           },
           series: [

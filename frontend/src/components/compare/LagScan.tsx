@@ -13,6 +13,7 @@ import type { Panel } from "@/types/generated/wall";
 import { MAX_LAG, scan, strongest, type Basis } from "@/lib/leadLag";
 import { nameOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
+import { Segmented } from "@/components/Segmented";
 
 type Props = { lead: Panel; targets: Panel[]; months: number; locale: Locale };
 
@@ -40,61 +41,66 @@ export function LagScan({ lead, targets, months, locale }: Props) {
       <h2 className="section" id="lag-scan-h">
         {t.heading}
       </h2>
-      <div className="bar">
-        <span className="filter-label">{t.against}</span>
-        {targets.map((p) => (
-          <button key={p.id} aria-pressed={p.id === target.id} onClick={() => setTargetId(p.id)}>
-            {nameOf(p, locale)}
-          </button>
-        ))}
-        <span className="filter-label bar-gap">{t.basis}</span>
-        <button aria-pressed={basis === "yoy"} onClick={() => setBasis("yoy")}>
-          {t.yoy}
-        </button>
-        <button aria-pressed={basis === "level"} onClick={() => setBasis("level")}>
-          {t.level}
-        </button>
+      <div className="chart-card">
+        <div className="chart-bar">
+          <Segmented
+            label={t.against}
+            lead={t.against}
+            options={targets.map((p) => ({ value: p.id, label: nameOf(p, locale) }))}
+            value={target.id}
+            onChange={setTargetId}
+          />
+          <Segmented
+            label={t.basis}
+            options={[
+              { value: "yoy", label: t.yoy },
+              { value: "level", label: t.level },
+            ]}
+            value={basis}
+            onChange={setBasis}
+          />
+        </div>
+        {best ? (
+          <>
+            <p aria-live="polite">
+              {here?.r != null ? t.here(months, r2(here.r), here.n) : t.hereNone(months)}{" "}
+              {t.best(best.k, r2(best.r as number), best.n)}
+            </p>
+            <svg
+              className="lag-bars"
+              viewBox={`0 0 ${W} ${H + 18}`}
+              role="img"
+              aria-label={t.label(nameOf(lead, locale), nameOf(target, locale))}
+            >
+              <line x1={0} x2={W} y1={MID} y2={MID} className="lag-zero" />
+              {rs.map(({ k, r }) => {
+                if (r == null) return null;
+                const h = Math.abs(r) * (MID - 4);
+                return (
+                  <rect
+                    key={k}
+                    x={k * step + 3}
+                    width={step - 6}
+                    y={r >= 0 ? MID - h : MID}
+                    height={Math.max(h, 1)}
+                    className={k === months ? "lag-bar here" : k === best.k ? "lag-bar best" : "lag-bar"}
+                  />
+                );
+              })}
+              {rs
+                .filter(({ k }) => k % 3 === 0)
+                .map(({ k }) => (
+                  <text key={k} x={k * step + step / 2} y={H + 14} className="lag-tick num">
+                    {k}
+                  </text>
+                ))}
+            </svg>
+            <p className="hint">{t.note(basis)}</p>
+          </>
+        ) : (
+          <p className="hint">{t.tooFew}</p>
+        )}
       </div>
-      {best ? (
-        <>
-          <p aria-live="polite">
-            {here?.r != null ? t.here(months, r2(here.r), here.n) : t.hereNone(months)}{" "}
-            {t.best(best.k, r2(best.r as number), best.n)}
-          </p>
-          <svg
-            className="lag-bars"
-            viewBox={`0 0 ${W} ${H + 18}`}
-            role="img"
-            aria-label={t.label(nameOf(lead, locale), nameOf(target, locale))}
-          >
-            <line x1={0} x2={W} y1={MID} y2={MID} className="lag-zero" />
-            {rs.map(({ k, r }) => {
-              if (r == null) return null;
-              const h = Math.abs(r) * (MID - 4);
-              return (
-                <rect
-                  key={k}
-                  x={k * step + 3}
-                  width={step - 6}
-                  y={r >= 0 ? MID - h : MID}
-                  height={Math.max(h, 1)}
-                  className={k === months ? "lag-bar here" : k === best.k ? "lag-bar best" : "lag-bar"}
-                />
-              );
-            })}
-            {rs
-              .filter(({ k }) => k % 3 === 0)
-              .map(({ k }) => (
-                <text key={k} x={k * step + step / 2} y={H + 14} className="lag-tick num">
-                  {k}
-                </text>
-              ))}
-          </svg>
-          <p className="hint">{t.note(basis)}</p>
-        </>
-      ) : (
-        <p className="hint">{t.tooFew}</p>
-      )}
     </section>
   );
 }

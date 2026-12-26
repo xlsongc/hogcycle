@@ -25,14 +25,13 @@
   font-weight: 650;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  margin: 0 0 12px;
+  margin: 0;
 }
 
 .series-about {
   color: var(--ink-2);
-  font-size: var(--text-md);
-  max-width: 66ch;
-  margin: 0 0 12px;
+  max-width: 72ch;
+  margin: 0 0 6px;
 }
 
 .series-head p {
@@ -41,39 +40,17 @@
 }
 
 .series-head p.series-about {
-  font-size: var(--text-md);
+  font-size: var(--text-base);
 }
 
-.series-latest {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 26px;
-  margin: 24px 0 10px;
-  padding: 16px 20px;
-  background: var(--surface-1);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow-1);
-  border-left: 4px solid var(--tier, var(--ink));
-}
-
-.series-latest p {
-  margin: 0;
-}
-
-.series-latest .signal-value b {
-  font-size: var(--text-xl);
-}
-
-.series-latest .signal-facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-
+/* What can be taken from, or done with, the chart above. */
 .series-links {
-  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 12px 2px 0;
+  padding: 0;
+  list-style: none;
   font-size: var(--text-sm);
 }
 
@@ -86,14 +63,12 @@ table.series-table thead th {
   position: static;
 }
 
-/* The window the reader chose, and what happened inside it (A8). Under the
-   chart it describes. */
+/* The window the reader chose, and what happened inside it (A8): under the
+   chart it describes, in the chart's own card. */
 .window-facts {
-  margin: 12px 0 0;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-md);
-  background: var(--surface-1);
+  margin: 0 18px;
+  padding: 12px 0;
+  border-top: 1px solid var(--grid);
   font-size: var(--text-sm);
 }
 
@@ -121,10 +96,6 @@ table.series-table thead th {
 .window-facts dd {
   margin: 0;
   font-variant-numeric: tabular-nums;
-}
-
-.window-hint {
-  margin: 8px 0 0;
 }
 
 /* Every reading (B9): scrolls inside its frame, with the header in view. */
@@ -182,17 +153,19 @@ table.series-table thead th {
   max-width: 66ch;
 }
 
-/* One futures contract (docs/adr/0041): its picker, its line in a
-   sentence, and its weeks under the chart. */
+/* One futures contract (docs/adr/0041): its picker above its number, and
+   its weeks under the chart. */
+.contract-pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 26px 0 0;
+}
+
 .contract-pick select.on {
   border-color: var(--ink);
   color: var(--ink);
-}
-
-.contract-sum {
-  margin: 4px 0 12px;
-  font-size: var(--text-base);
-  font-weight: 600;
 }
 
 .contract-weeks {

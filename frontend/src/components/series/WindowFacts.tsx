@@ -26,7 +26,7 @@ export function WindowFacts({ stats: s, unit, pct = true, locale }: Props) {
   const when = (d: string, g: string) => (
     <span className="muted">{periodLabel(d, g, locale)}</span>
   );
-  const sign = s.change > 0 ? "+" : s.change < 0 ? "-" : "";
+  const sign = s.change > 0 ? "+" : s.change < 0 ? "−" : "";
 
   return (
     <section className="window-facts" aria-label={t.heading} aria-live="polite">

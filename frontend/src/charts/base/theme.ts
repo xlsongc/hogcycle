@@ -41,6 +41,17 @@ export function fmt(
     .replace(/^-/, "\u2212");
 }
 
+/** An axis tick: no more decimals than its step needs, so 30 rather than
+ *  30.00. Without a known step, whatever the number itself carries. */
+export function fmtTick(value: number, locale: Locale, digits?: number): string {
+  return value
+    .toLocaleString(NUMBER_LOCALE[locale], {
+      minimumFractionDigits: digits ?? 0,
+      maximumFractionDigits: digits ?? 2,
+    })
+    .replace(/^-/, "\u2212");
+}
+
 type BaseArgs = {
   panel: Panel;
   min: string;
@@ -55,6 +66,8 @@ type BaseArgs = {
   /** The note on the shaded band before the first point. On a past day the
    *  band holds data that exists but was not yet knowable (docs/adr/0025). */
   startNote?: (month: string) => string;
+  /** Tall enough for a gridline about every quarter of the range. */
+  fine?: boolean;
 };
 
 /** Series ids, so a single series can be updated without resending the
@@ -76,10 +89,11 @@ export const SERIES = {
  * would invent a correlation the data does not contain.
  */
 export function panelOption(
-  { panel, min, max, showAxisLabels, locale, width, marker, startNote }: BaseArgs
+  { panel, min, max, showAxisLabels, locale, width, marker, startNote, fine }: BaseArgs
 ): EChartsOption {
   const name = nameOf(panel, locale);
   const color = tierColor(panel.tier);
+  const tag = cssVar(`--${panel.tier}-ink`, color);
   const ink = cssVar("--ink", "#0b0b0b");
   const muted = cssVar("--muted", "#72716c");
   const grid = cssVar("--grid", "#e1e0d9");
@@ -104,7 +118,7 @@ export function panelOption(
     (p): p is typeof p & { v: number } => p.v != null
   );
 
-  const yScale = domain(panel, min, max);
+  const y = domain(panel, min, max, fine);
   const span = { min, max, width };
   const lines = markLines(panel, span, marker ?? null, locale);
 
@@ -138,11 +152,10 @@ export function panelOption(
     },
     yAxis: {
       type: "value",
-      ...yScale,
-      // Exactly three ticks: floor, midpoint, ceiling. Left to its own
-      // devices ECharts draws the explicit bounds *and* its own sequence, and
-      // the two collide near the top of a 104px panel.
-      ...("min" in yScale ? { interval: (yScale.max - yScale.min) / 2 } : {}),
+      // The step is set with the bounds. Left to its own devices ECharts
+      // draws the explicit bounds *and* its own sequence, and the two
+      // collide near the top of a 104px panel.
+      ...(y ? { min: y.min, max: y.max, interval: y.interval } : { scale: true }),
       axisLine: { show: false },
       axisTick: { show: false },
       splitLine: { lineStyle: { color: grid } },
@@ -150,7 +163,7 @@ export function panelOption(
         color: muted,
         fontFamily: chartFont(),
         fontSize: NUM_PX,
-        formatter: (v: number) => fmt(v, panel.unit, locale),
+        formatter: (v: number) => fmtTick(v, locale, y?.digits),
       },
     },
     series: [
@@ -175,9 +188,15 @@ export function panelOption(
           label: {
             show: true,
             position: "right",
-            distance: 8,
-            color: ink,
+            distance: 6,
+            // A tag on the end of the line (docs/adr/0044): the tier's text
+            // colour under the card's own, which clears AA in both themes.
+            color: surface,
+            backgroundColor: tag,
+            borderRadius: 4,
+            padding: [3, 4],
             fontSize: NUM_PX,
+            fontWeight: 600,
             fontFamily: chartFont(),
             formatter: (p: { value?: unknown }) =>
               fmt(typeof p.value === "number" ? p.value : null, panel.unit, locale),

@@ -67,7 +67,6 @@ export function WallView({ panels, start, end, today, locale }: Props) {
 
   return (
     <>
-      <AsOfControl day={day} onDay={setDay} min={earliest} max={today} locale={locale} />
       <WallToolbar
         range={range}
         min={min}
@@ -78,7 +77,9 @@ export function WallView({ panels, start, end, today, locale }: Props) {
         align={align}
         onAlign={setAlign}
         locale={locale}
-      />
+      >
+        <AsOfControl day={day} onDay={setDay} min={earliest} max={today} locale={locale} />
+      </WallToolbar>
       <ChartWall
         panels={shown}
         asOf={day}

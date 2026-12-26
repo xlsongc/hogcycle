@@ -20,15 +20,16 @@ import { useState } from "react";
 import type { Panel } from "@/types/generated/wall";
 import { PanelChart } from "@/charts/PanelChart";
 import { shiftMonths } from "@/lib/dates";
+import type { Align } from "@/lib/useAlign";
 import { nameOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
-import { Term } from "@/components/Term";
+import { AlignControl } from "@/components/ChartControls";
+import { Segmented } from "@/components/Segmented";
 
 const GROUP = "hogcycle-thesis";
-const LEADS = [0, 10, 12];
+const LEADS: number[] = [0, 10, 12];
 const DEFAULT_LEAD = 10;
 
-type Align = "period" | "release";
 type Props = { capacity: Panel; price: Panel; end: string; locale: Locale };
 
 export function ThesisChart({ capacity, price, end, locale }: Props) {
@@ -50,56 +51,41 @@ export function ThesisChart({ capacity, price, end, locale }: Props) {
   const marker = max > end ? { date: end, label: t.today } : null;
 
   return (
-    <div className="thesis">
-      <div className="bar">
-        <span className="filter-label">{t.lead}</span>
-        {LEADS.map((n) => (
-          <button key={n} aria-pressed={lead === n} onClick={() => setLead(n)}>
-            {t.leadOption(n)}
-          </button>
-        ))}
-        {lag && (
-          <>
-            <span className="filter-label bar-gap">
-              <Term id="releaseVsPeriod" locale={locale}>
-                {t.align}
-              </Term>
-            </span>
-            <button aria-pressed={align === "period"} onClick={() => setAlign("period")}>
-              {t.alignPeriod}
-            </button>
-            <button aria-pressed={align === "release"} onClick={() => setAlign("release")}>
-              {t.alignRelease}
-            </button>
-          </>
-        )}
-      </div>
-      {align === "release" && lag && <p className="section-note">{t.alignNote(lag.median_days)}</p>}
-      <div className="wall">
-        <PanelChart
-          panel={capacity}
-          title={nameOf(capacity, locale) + t.shifted(lead)}
-          shift={lead}
-          align={align}
-          group={GROUP}
-          min={min}
-          max={max}
-          marker={marker}
-          size="hero"
-          anchor={false}
-          locale={locale}
+    <div className="chart-card">
+      <div className="chart-bar">
+        <Segmented
+          label={t.lead}
+          lead={t.lead}
+          options={LEADS.map((n) => ({ value: n, label: t.leadOption(n) }))}
+          value={lead}
+          onChange={setLead}
         />
-        <PanelChart
-          panel={price}
-          group={GROUP}
-          min={min}
-          max={max}
-          marker={marker}
-          size="hero"
-          showAxisLabels
-          locale={locale}
-        />
+        {lag && <AlignControl align={align} onAlign={setAlign} locale={locale} />}
       </div>
+      {align === "release" && lag && <p className="chart-note">{t.alignNote(lag.median_days)}</p>}
+      <PanelChart
+        panel={capacity}
+        title={nameOf(capacity, locale) + t.shifted(lead)}
+        shift={lead}
+        align={align}
+        group={GROUP}
+        min={min}
+        max={max}
+        marker={marker}
+        size="hero"
+        anchor={false}
+        locale={locale}
+      />
+      <PanelChart
+        panel={price}
+        group={GROUP}
+        min={min}
+        max={max}
+        marker={marker}
+        size="hero"
+        showAxisLabels
+        locale={locale}
+      />
     </div>
   );
 }

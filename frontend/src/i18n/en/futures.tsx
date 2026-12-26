@@ -5,15 +5,8 @@ export const futures = {
     contract: (delivery: string) => `LH${delivery.slice(2, 4)}${delivery.slice(5, 7)}`,
     contractHeading: "Contracts",
     deliveredPick: "Delivered…",
-    liveSum: (code: string, last: string, on: string, week: string | null, sinceFirst: string) =>
-      `${code}: ${last} on ${on}${week ? `, ${week} on the week` : ""}, ${sinceFirst} since its first week.`,
-    doneSum: (
-      code: string,
-      final: string,
-      on: string,
-      far: { months: number; v: string; pct: string } | undefined
-    ) =>
-      `${code} finished at ${final} on ${on}.${far ? ` ${far.months} months before delivery it was ${far.v}, ${far.pct} against that.` : ""}`,
+    settledOn: "Settled on",
+    before: (months: number) => `${months} months before`,
     whole: "All contracts since 2021",
     closeIn: (code: string) => `Back to ${code}`,
     finalLine: (v: string) => `Last settle ${v}`,

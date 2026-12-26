@@ -8,7 +8,7 @@ export const compare = {
     noLag: "None",
     forward: "Forward by",
     months: (n: number) => `${n} mo`,
-    lagNote: <>Shift a series forward to test a lead, e.g. breeding sows by 10–12 months onto the hog price.</>,
+    forwardBy: (n: number) => `forward ${n} mo`,
     share: "Copy the address to share this view.",
     tableCaption:
       "The series shown, by month, in their own units: the last observation in each month, inside the window, with any shift applied.",

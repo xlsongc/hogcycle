@@ -9,7 +9,7 @@
 import { useEffect, useRef } from "react";
 import type { Season } from "@/lib/seasons";
 import { echarts } from "./base/echarts";
-import { fmt, slotColor } from "./base/theme";
+import { fmt, fmtTick, slotColor } from "./base/theme";
 import { NUM_PX, cssVar, labelPx, chartFont } from "./base/ink";
 import { unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
@@ -112,7 +112,7 @@ export function SeasonChart({ seasons, unit, locale }: Props) {
               color: muted,
               fontSize: NUM_PX,
               fontFamily: chartFont(),
-              formatter: (v: number) => fmt(v, unit, locale),
+              formatter: (v: number) => fmtTick(v, locale),
             },
           },
           series: seasons.map((s, i) => {

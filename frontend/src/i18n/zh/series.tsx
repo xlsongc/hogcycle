@@ -5,8 +5,6 @@ import type { Dict } from "../en";
 
 export const series: Pick<Dict, "series" | "span" | "cycles" | "units" | "seasons"> = {
   series: {
-    back: "全部读数",
-    publisher: "发布方",
     sourcePage: "源页面",
     noUrl: "通过接口采集，没有公开页面。",
     retired: "上游已停发，只保留历史。",
@@ -23,7 +21,6 @@ export const series: Pick<Dict, "series" | "span" | "cycles" | "units" | "season
     forecast: "USDA 的估计与预测。",
     releaseForecast: "USDA 每年 4 月和 10 月修订中国数据。",
     releaseSettle: "大商所在每个交易日收盘后公布结算价。",
-    ahead: (date: string, days: number) => `${date} 发布，比时期结束早 ${days} 天`,
     latest: "最新读数",
     chartHeading: "历史",
     releaseHeading: "发布",
@@ -33,9 +30,19 @@ export const series: Pick<Dict, "series" | "span" | "cycles" | "units" | "season
         天（共 {n} 次）。
       </>
     ),
+    facts: {
+      period: "数据期",
+      released: "发布",
+      early: (days: number) => `比时期结束早 ${days} 天`,
+      late: (days: number) => `期末后 ${days} 天`,
+      yoy: "同比",
+      position: "历史位置",
+      next: "下一期",
+      by: (usual: string) => `通常 ${usual} 前`,
+    },
     releaseNext: (period: string, usual: string, by: string) => (
       <>
-        下一期：{period}，通常 <b className="num">{usual}</b> 前发布，过了{" "}
+        下一期是{period}，通常 <b className="num">{usual}</b> 前发布，过了{" "}
         <b className="num">{by}</b> 算逾期。
       </>
     ),
@@ -55,7 +62,7 @@ export const series: Pick<Dict, "series" | "span" | "cycles" | "units" | "season
     download: "下载 CSV",
     downloadNote: "全部读数，完整历史",
     onWall: "在图表墙上看",
-    inCompare: "和其他序列对比",
+    inCompare: "加入对比",
     showAll: (n: number) => `全部 ${n} 个读数`,
     showRecent: "最近 12 个",
   },
@@ -96,7 +103,7 @@ export const series: Pick<Dict, "series" | "span" | "cycles" | "units" | "season
     level: "原值",
     yoy: "同比变化",
     yoypct: "同比 %",
-    pct: "环比 %",
+    pct: "较上期 %",
   },
 
   span: {

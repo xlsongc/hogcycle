@@ -5,9 +5,8 @@ import type { Dict } from "../en";
 
 export const overview: Pick<Dict, "overview" | "readings"> = {
   overview: {
-    tickerLabel: "最新价格",
-    feed: "订阅（Atom）",
-    api: "数据下载与接口",
+    pricesHeading: "最新价格",
+    pricesNote: "日度和周度价格，曲线为近一年。",
     futuresHeading: "期货曲线",
     futuresNote: (date: string) => `大商所生猪期货 ${date} 结算价，按交割月。`,
     futuresCaption: "生猪期货：各交割月的最新结算价",
@@ -51,15 +50,10 @@ export const overview: Pick<Dict, "overview" | "readings"> = {
     },
     streak: (dir: "up" | "down", n: number, g: string) =>
       `连续 ${n} ${UNIT_ZH[g] ?? "期"}${dir === "down" ? "下降" : "上升"}`,
-    change: (pct: number, since: string) => `较 ${since} ${pct > 0 ? "+" : ""}${pct}%`,
-    yoy: (pct: number) => `同比 ${pct > 0 ? "+" : ""}${pct}%`,
-    position: (pct: number, years: number | null) =>
-      years == null ? `处于自身历史第 ${pct} 分位` : `处于自身 ${years} 年历史的第 ${pct} 分位`,
-    released: (date: string, lag: number) => `${date} 发布，滞后 ${lag} 天`,
-    outlook: (who: string, year: string, value: string, unit: string, date: string | null) =>
-      `${who} 预测 ${year} 年末：${value} ${unit}${date ? `（${date} 发布）` : ""}`,
-    releaseUnknown: "源头未注明发布日期",
-    nextRelease: (period: string, usual: string) => `下一期 ${period}，通常 ${usual} 前发布`,
+    since: (date: string) => `较 ${date}`,
+    released: (date: string, lag: number) => `${date} 发布，晚 ${lag} 天`,
+    outlookLabel: (who: string, year: string) => `${who} 预测 ${year} 年末`,
+    nextRelease: (usual: string) => `下一期通常 ${usual} 前`,
     nextOverdue: (period: string, by: string) =>
       `${period}已逾期：晚于有记录以来的每一次发布（${by}）`,
     staleBadge: (days: number) => `已 ${days} 天没有新数据`,
@@ -78,21 +72,20 @@ export const overview: Pick<Dict, "overview" | "readings"> = {
 
   readings: {
     heading: "全部读数",
-    note: "图表墙上的全部序列。",
+    note: "曲线为近五年；历史位置从最低读数（左）到最高读数（右）。",
     name: "序列",
+    trend: "近五年",
     value: "最新值",
+    change: "较上期",
     yoy: "同比",
     position: "历史位置",
     asOf: "日期",
-    status: "状态",
     ordinal: (pct: number) => `第 ${pct} 分位`,
     span: (years: number) => `${years}年`,
     positionTitle: (pct: number, years: number | null) =>
       `在该序列自身${years == null ? "" : ` ${years} 年`}历史中的第 ${pct} 分位：0 为最低读数，100 为最高`,
     noPositionTitle: "历史太短，不计分位",
-    live: "更新中",
     overdue: "逾期",
     overdueTitle: (period: string, by: string) => `${period}已晚于有记录以来的每一次发布（${by}）。`,
-    movingBaseline: "调控基准为移动值，故不计缺口",
   },
 };

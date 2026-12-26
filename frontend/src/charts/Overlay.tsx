@@ -22,7 +22,7 @@
  * Chosen automatically, and the axis says which mode is in force.
  */
 
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { nameOf, unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
 import { shiftMonths, toIso } from "@/lib/dates";
@@ -31,7 +31,7 @@ import { hasReleases, type Align } from "@/lib/useAlign";
 
 import type { Panel, Point } from "@/types/generated/wall";
 import { echarts } from "./base/echarts";
-import { fmt, slotColor } from "./base/theme";
+import { OVERLAY_SLOTS, fmt, fmtTick, slotColor } from "./base/theme";
 import { NUM_PX, cssVar, labelPx, chartFont } from "./base/ink";
 
 export type LagSpec = { id: string; months: number };
@@ -66,6 +66,9 @@ function esc(s: string): string {
 export function Overlay({ panels, selected, slots, min, max, lag, align = "period", locale }: Props) {
   const t = dict(locale);
   const host = useRef<HTMLDivElement>(null);
+  // Each line's name and last value, for the legend under the chart. Built
+  // where the lines are, so an indexed value is the one drawn.
+  const [ends, setEnds] = useState<{ id: string; name: string; value: string }[]>([]);
 
   const picked = useMemo(
     () => selected.map((id) => panels.find((p) => p.id === id)).filter((p): p is Panel => !!p),
@@ -157,8 +160,8 @@ export function Overlay({ panels, selected, slots, min, max, lag, align = "perio
           emphasis: { focus: "series" as const },
           // No end labels: two lines finishing at similar values write over
           // each other and ECharts does not dodge them. The legend below
-          // carries name and final value together, which is one label per
-          // series and cannot collide.
+          // carries name and final value together, on the page rather than
+          // the canvas, where a second row of it ran into the axis.
         };
       });
 
@@ -187,30 +190,21 @@ export function Overlay({ panels, selected, slots, min, max, lag, align = "perio
           : [];
       });
 
-      // Final value per series, so the legend can carry identity and number
-      // in one uncollidable place.
-      const finals = new Map<string, number>();
-      for (const sr of series) {
-        const last = [...sr.data].reverse().find((d) => typeof d[1] === "number");
-        if (last) finals.set(sr.name, last[1] as number);
-      }
+      setEnds(
+        series.map((sr, i) => {
+          const last = [...sr.data].reverse().find((d) => typeof d[1] === "number")?.[1];
+          return {
+            id: chosen[i]?.id ?? sr.name,
+            name: sr.name,
+            value: fmt(last, indexed ? "index" : (chosen[0]?.unit ?? ""), locale),
+          };
+        })
+      );
 
       chart.setOption(
         {
           animation: false,
-          grid: { left: 62, right: 26, top: 12, bottom: 54 },
-          legend: {
-            show: chosen.length >= 2,
-            bottom: 0,
-            icon: "roundRect",
-            itemWidth: 12,
-            itemHeight: 2,
-            textStyle: { color: muted, fontSize: labelPx(locale), fontFamily: chartFont() },
-            formatter: (name: string) => {
-              const v = finals.get(name);
-              return v == null ? name : `${name}  ${fmt(v, indexed ? "index" : (chosen[0]?.unit ?? ""), locale)}`;
-            },
-          },
+          grid: { left: 48, right: 16, top: 12, bottom: 28 },
           tooltip: {
             trigger: "axis",
             backgroundColor: surface,
@@ -264,7 +258,7 @@ export function Overlay({ panels, selected, slots, min, max, lag, align = "perio
               color: muted,
               fontSize: NUM_PX,
               fontFamily: chartFont(),
-              formatter: (v: number) => fmt(v, indexed ? "index" : (chosen[0]?.unit ?? ""), locale),
+              formatter: (v: number) => fmtTick(v, locale),
             },
           },
           series: [
@@ -310,7 +304,7 @@ export function Overlay({ panels, selected, slots, min, max, lag, align = "perio
   }, [chosen, slots, min, max, lag, align, indexed, log, locale, t]);
 
   return (
-    <div className="overlay-card">
+    <div className="overlay">
       <div className="overlay-head">
         <span className="panel-unit">{unitLabel}</span>
         {indexed && (
@@ -329,6 +323,16 @@ export function Overlay({ panels, selected, slots, min, max, lag, align = "perio
         role="img"
         aria-label={t.overlay.label(chosen.length, indexed)}
       />
+      {ends.length > 1 && (
+        <ul className="overlay-legend">
+          {ends.map((e) => (
+            <li key={e.id}>
+              <i style={{ background: `var(${OVERLAY_SLOTS[slots.get(e.id) ?? 0]})` }} />
+              {e.name} <b className="num">{e.value}</b>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

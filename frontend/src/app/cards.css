@@ -1,0 +1,352 @@
+/* How one number is shown (docs/adr/0044): the value and its move, a small
+   line, its place in its own history, and the facts beside it. Used by the
+   overview's cards, the price strip, the readings table and the head of a
+   series page. */
+
+/* ---------- a move ---------- */
+
+/* Direction is shown, not judged: in ink, with an arrow. Falling sow
+   numbers are good news to a pork buyer and bad news to a farmer, and red
+   means "up" on a Chinese market screen anyway. */
+.move {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+/* ---------- a small line ---------- */
+
+.spark {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 72px;
+}
+
+.spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.spark-line {
+  fill: none;
+  stroke: var(--tier, var(--ink));
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.spark-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--tier, var(--ink));
+  box-shadow: 0 0 0 2px var(--surface-1);
+}
+
+table.readings .spark-dot,
+.ticker .spark-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+}
+
+/* With its scale: high and low at the right, the window's ends below. */
+.spark-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-self: end;
+  padding: 10px 0 2px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.spark-chart .spark {
+  border-bottom: 1px solid var(--grid);
+}
+
+.spark-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  line-height: 1;
+}
+
+.spark-x {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* ---------- a place in its own history ---------- */
+
+/* A track from the lowest reading to the highest, with a mark where today
+   sits. One width everywhere. */
+.position {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.strip {
+  position: relative;
+  flex: none;
+  width: 88px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.strip i {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 12px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--tier, var(--ink));
+  box-shadow: 0 0 0 2px var(--surface-1);
+}
+
+/* ---------- the overview's three cards ---------- */
+
+/* Four shared rows: what it is and how big, its line, its facts, its dates.
+   The cards borrow them (subgrid), so each part sits at one height. */
+.signals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto auto auto;
+  gap: 0 16px;
+}
+
+.signal {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  padding: 18px 22px 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+}
+
+.signal > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.signal-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--tier-ink, var(--ink-2));
+}
+
+.signal-role::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--tier);
+}
+
+.signal h2 {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.signal h2 a {
+  text-decoration: none;
+}
+
+.signal h2 a:hover {
+  text-decoration: underline;
+}
+
+.signal-value,
+.quote-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.signal-value b,
+.quote-value b {
+  font-size: var(--text-num);
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.signal-unit,
+.quote-unit {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.signal-stale {
+  margin: 4px 0 0;
+  color: var(--critical);
+  font-size: var(--text-sm);
+}
+
+.signal.stale .signal-value b {
+  color: var(--muted);
+}
+
+.signal-facts {
+  margin: 12px 0;
+  font-size: var(--text-sm);
+}
+
+.signal-facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.signal-facts > div + div {
+  border-top: 1px solid var(--grid);
+}
+
+.signal-facts dt {
+  color: var(--muted);
+}
+
+.signal-facts dd {
+  flex: none;
+}
+
+.signal-facts small {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.signal-facts dd {
+  margin: 0;
+  text-align: right;
+}
+
+.signal > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-content: start;
+  gap: 2px 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--grid);
+  font-size: var(--text-xs);
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .signals {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 14px;
+  }
+
+  .signal {
+    display: block;
+  }
+}
+
+/* ---------- the head of a series page ---------- */
+
+.quote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 40px;
+  margin: 22px 0 18px;
+}
+
+.quote > div > p {
+  margin-top: 0;
+}
+
+/* Each fact as wide as it needs, ruled off from the next. */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 0;
+  margin: 0;
+}
+
+.facts > div {
+  padding: 0 20px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.facts > div:last-child {
+  padding-right: 0;
+}
+
+.facts dt {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 2px 0 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facts dd small {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* The track runs under its words, as wide as they are. */
+.facts .position {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.facts .position + small {
+  margin-top: 6px;
+}
+
+.facts .strip {
+  width: auto;
+  min-width: 96px;
+}
+
+.facts .position-text .muted {
+  font-weight: 400;
+}
+
+.facts .stale-tag,
+.facts .overdue-tag {
+  margin-left: 0;
+}

@@ -4,8 +4,6 @@ import type { ReactNode } from "react";
 
 export const series = {
   series: {
-    back: "All readings",
-    publisher: "Published by",
     sourcePage: "Source page",
     noUrl: "Collected through an API; no public page.",
     retired: "Discontinued upstream; history only.",
@@ -22,7 +20,6 @@ export const series = {
     forecast: "USDA's estimate and forecast.",
     releaseForecast: "USDA revises its China numbers each April and October.",
     releaseSettle: "大商所 publishes settles after each trading day's close.",
-    ahead: (date: string, days: number) => `published ${date}, ${days} days before the period ends`,
     latest: "Latest reading",
     chartHeading: "History",
     releaseHeading: "Release",
@@ -32,9 +29,19 @@ export const series = {
         <b className="num">{max}</b> at most ({n} releases).
       </>
     ),
+    facts: {
+      period: "Period",
+      released: "Published",
+      early: (days: number) => `${days} days before the period ends`,
+      late: (days: number) => `${days} days after the period`,
+      yoy: "Year on year",
+      position: "Position",
+      next: "Next release",
+      by: (usual: string) => `usually by ${usual}`,
+    },
     releaseNext: (period: string, usual: string, by: string) => (
       <>
-        Next: {period}, usually by <b className="num">{usual}</b>; late after{" "}
+        Next is {period}, usually out by <b className="num">{usual}</b> and late after{" "}
         <b className="num">{by}</b>.
       </>
     ),
@@ -54,7 +61,7 @@ export const series = {
     download: "Download CSV",
     downloadNote: "every reading, full history",
     onWall: "On the wall",
-    inCompare: "Compare with other series",
+    inCompare: "Compare",
     showAll: (n: number) => `All ${n} readings`,
     showRecent: "Latest 12",
   },
@@ -95,9 +102,9 @@ export const series = {
   units: {
     label: "Units",
     level: "Level",
-    yoy: "Change from a year ago",
-    yoypct: "% from a year ago",
-    pct: "% from the reading before",
+    yoy: "YoY change",
+    yoypct: "YoY %",
+    pct: "Change %",
   },
 
   span: {

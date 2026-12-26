@@ -20,6 +20,9 @@
   --border: rgba(18, 18, 17, 0.09);
   --border-strong: rgba(18, 18, 17, 0.18);
   --chip: rgba(18, 18, 17, 0.05);
+  /* A track under a mark, and the raised segment of a control. */
+  --track: rgba(18, 18, 17, 0.12);
+  --seg-on: #ffffff;
   --shadow-1: 0 1px 2px rgba(18, 18, 17, 0.04), 0 1px 6px rgba(18, 18, 17, 0.03);
   --shadow-2: 0 12px 40px rgba(18, 18, 17, 0.16);
   --nav-glass: rgba(245, 245, 242, 0.82);
@@ -95,6 +98,8 @@
     --border: rgba(255, 255, 255, 0.08);
     --border-strong: rgba(255, 255, 255, 0.16);
     --chip: rgba(255, 255, 255, 0.06);
+    --track: rgba(255, 255, 255, 0.18);
+    --seg-on: #323235;
     --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-2: 0 12px 40px rgba(0, 0, 0, 0.6);
     --nav-glass: rgba(12, 12, 13, 0.78);
@@ -133,6 +138,8 @@
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
   --chip: rgba(255, 255, 255, 0.06);
+  --track: rgba(255, 255, 255, 0.18);
+  --seg-on: #323235;
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4);
   --shadow-2: 0 12px 40px rgba(0, 0, 0, 0.6);
   --nav-glass: rgba(12, 12, 13, 0.78);

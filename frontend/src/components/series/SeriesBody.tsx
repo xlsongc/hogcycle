@@ -16,17 +16,17 @@ import { useState, type ReactNode } from "react";
 import type { Market, Panel, Reading } from "@/types/generated/wall";
 import { fmt } from "@/charts/base/theme";
 import { SeriesChart } from "@/components/series/SeriesChart";
+import { PastQuote, TodayQuote } from "@/components/series/Quote";
 import { AsOfControl } from "@/components/AsOfControl";
 import { Cycles } from "@/components/series/Cycles";
 import { Seasons } from "@/components/series/Seasons";
 import { MarketHistory } from "@/components/series/MarketHistory";
 import { Contract } from "@/components/series/Contract";
 import type { Settle } from "@/lib/futures";
-import { pathOf, staticPath, unitOf, type Locale } from "@/i18n/locale";
+import { nameOf, pathOf, staticPath, unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
 import { firstKnowable, knownOn, panelOn, type Known } from "@/lib/asOf";
-import { granularityLetter, lagDays, periodLabel } from "@/lib/period";
-import { arrow, contextOf, trendOf } from "@/lib/readingFacts";
+import { periodLabel } from "@/lib/period";
 import { useAsOf } from "@/lib/useAsOf";
 
 const RECENT = 12;
@@ -43,10 +43,12 @@ type Props = {
   market?: Market;
   /** The main continuous price's latest settle, on the curve's page. */
   main?: Settle;
+  /** What the series is and who publishes it, under its name. */
+  about: ReactNode;
   children: ReactNode;
 };
 
-export function SeriesBody({ panel, reading, start, end, today, locale, market, main, children }: Props) {
+export function SeriesBody({ panel, reading, start, end, today, locale, market, main, about, children }: Props) {
   const t = dict(locale);
   const [day, setDay] = useAsOf();
   const known = day ? knownOn(panel, day) : null;
@@ -61,47 +63,51 @@ export function SeriesBody({ panel, reading, start, end, today, locale, market, 
 
   return (
     <>
-      {!panel.forecast && first && (
-        <AsOfControl day={day} onDay={setDay} min={first.date} max={today} locale={locale} />
-      )}
+      <header className="series-head">
+        <div className="head-row">
+          <h1>{nameOf(panel, locale)}</h1>
+          {!panel.forecast && first && (
+            <AsOfControl day={day} onDay={setDay} min={first.date} max={today} locale={locale} />
+          )}
+        </div>
+        {about}
+      </header>
 
       {market ? (
         <Contract market={market} unit={panel.unit} main={main} day={day} locale={locale} />
       ) : known ? (
-        <AsOfLatest panel={panel} known={known} day={day as string} locale={locale} />
+        <PastQuote panel={panel} known={known} day={day as string} locale={locale} />
       ) : (
-        reading && <TodayLatest reading={reading} locale={locale} />
+        reading && <TodayQuote reading={reading} locale={locale} />
       )}
 
       {!market && (
-      <section aria-labelledby="history-h">
-        <h2 className="section" id="history-h">
-          {t.series.chartHeading}
-        </h2>
-        <SeriesChart
-          panel={shown}
-          start={start}
-          end={day ?? end}
-          asOf={day}
-          locale={locale}
-        />
-        <p className="series-links">
-          <a href={staticPath(`/data/series/${panel.id}.csv`)} download>
-            {t.series.download}
-          </a>
-          {" · "}
-          <a href={staticPath(`/data/series/${panel.id}.json`)}>JSON</a>
-          <span className="muted"> · {t.series.downloadNote}</span>
-          <br />
-          {panel.in_wall !== false ? (
-            <Link href={`${pathOf(locale, "wall")}${day ? `?asof=${day}` : ""}#${panel.id}`}>
-              {t.series.onWall}
-            </Link>
-          ) : (
-            <Link href={`${pathOf(locale, "compare")}?s=${panel.id}`}>{t.series.inCompare}</Link>
-          )}
-        </p>
-      </section>
+        <section aria-labelledby="history-h">
+          <h2 className="sr-only" id="history-h">
+            {t.series.chartHeading}
+          </h2>
+          <SeriesChart panel={shown} start={start} end={day ?? end} asOf={day} locale={locale} />
+          <ul className="series-links">
+            <li>
+              <a href={staticPath(`/data/series/${panel.id}.csv`)} download title={t.series.downloadNote}>
+                {t.series.download}
+              </a>
+            </li>
+            <li>
+              <a href={staticPath(`/data/series/${panel.id}.json`)}>JSON</a>
+            </li>
+            <li>
+              <Link href={`${pathOf(locale, "compare")}?s=${panel.id}`}>{t.series.inCompare}</Link>
+            </li>
+            {panel.in_wall !== false && (
+              <li>
+                <Link href={`${pathOf(locale, "wall")}${day ? `?asof=${day}` : ""}#${panel.id}`}>
+                  {t.series.onWall}
+                </Link>
+              </li>
+            )}
+          </ul>
+        </section>
       )}
 
       <Seasons panel={shown} locale={locale} />
@@ -166,94 +172,4 @@ function whenKnown(p: Known, asOf: boolean, locale: Locale) {
   if (p.p) return <span className="num">{p.p}</span>;
   if (asOf && p.learned) return <span className="muted">{t.asOf.learned(p.learned)}</span>;
   return <span className="muted">{t.series.unknown}</span>;
-}
-
-function TodayLatest({ reading: r, locale }: { reading: Reading; locale: Locale }) {
-  const t = dict(locale);
-  const s = t.series;
-  const o = t.overview;
-  const trend = trendOf(r, locale);
-  const context = contextOf(r, locale);
-  return (
-    <section className="series-latest" aria-label={s.latest}>
-      <p className="signal-value">
-        <b className="num">{fmt(r.value, r.unit, locale)}</b>
-        <span className="signal-unit">{unitOf(r.unit, locale)}</span>
-      </p>
-      <p>
-        {periodLabel(r.obs_date, granularityLetter(r.granularity ?? ""), locale)}
-        {r.published_on && (
-          <span className="muted">
-            {" · "}
-            {lagDays(r.obs_date, r.published_on) < 0
-              ? s.ahead(r.published_on, -lagDays(r.obs_date, r.published_on))
-              : o.released(r.published_on, lagDays(r.obs_date, r.published_on))}
-          </span>
-        )}
-        {r.stale && <span className="stale-tag">{o.staleBadge(r.age_days ?? 0)}</span>}
-      </p>
-      <ul className="signal-facts">
-        {trend && (
-          <li className={trend.dir ? `dir-${trend.dir}` : undefined}>
-            <span aria-hidden="true">{arrow(trend.dir)}</span> {trend.text}
-            {r.yoy != null && <span className="muted"> · {o.yoy(r.yoy)}</span>}
-          </li>
-        )}
-        {context && <li className="muted">{context}</li>}
-      </ul>
-      {r.next_release && (
-        <p className={r.next_release.overdue ? "next-overdue" : "muted"}>
-          {s.releaseNext(
-            periodLabel(r.next_release.period, granularityLetter(r.granularity ?? ""), locale),
-            r.next_release.usual,
-            r.next_release.by
-          )}
-        </p>
-      )}
-    </section>
-  );
-}
-
-function AsOfLatest({
-  panel,
-  known,
-  day,
-  locale,
-}: {
-  panel: Panel;
-  known: Known[];
-  day: string;
-  locale: Locale;
-}) {
-  const a = dict(locale).asOf;
-  const last = [...known].reverse().find((p) => p.v != null);
-  if (!last) {
-    const first = firstKnowable(panel);
-    return (
-      <section className="series-latest" aria-label={a.latest}>
-        <p>{a.nothing(day)}</p>
-        {first && (
-          <p className="muted">
-            {first.basis === "published" ? a.firstPublished(first.date) : a.firstLearned(first.date)}
-          </p>
-        )}
-      </section>
-    );
-  }
-  return (
-    <section className="series-latest" aria-label={a.latest} aria-live="polite">
-      <p className="muted">{a.latest}</p>
-      <p className="signal-value">
-        <b className="num">{fmt(last.v, panel.unit, locale)}</b>
-        <span className="signal-unit">{unitOf(panel.unit, locale)}</span>
-      </p>
-      <p>
-        {periodLabel(last.d, last.g, locale)}
-        <span className="muted">
-          {" · "}
-          {last.p ? a.released(last.p) : a.learned(last.learned ?? "")}
-        </span>
-      </p>
-    </section>
-  );
 }

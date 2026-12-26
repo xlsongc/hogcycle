@@ -7,15 +7,8 @@ export const futures: Pick<Dict, "futures"> = {
     contract: (delivery: string) => `LH${delivery.slice(2, 4)}${delivery.slice(5, 7)}`,
     contractHeading: "合约",
     deliveredPick: "已交割…",
-    liveSum: (code: string, last: string, on: string, week: string | null, sinceFirst: string) =>
-      `${code}：${on} 结算 ${last}${week ? `，较上周 ${week}` : ""}，较上市首周 ${sinceFirst}。`,
-    doneSum: (
-      code: string,
-      final: string,
-      on: string,
-      far: { months: number; v: string; pct: string } | undefined
-    ) =>
-      `${code}：${on} 最后结算 ${final}。${far ? `交割前 ${far.months} 个月时是 ${far.v}，偏离 ${far.pct}。` : ""}`,
+    settledOn: "结算日",
+    before: (months: number) => `交割前 ${months} 个月`,
     whole: "2021 年以来全部合约",
     closeIn: (code: string) => `回到 ${code}`,
     finalLine: (v: string) => `最后结算 ${v}`,

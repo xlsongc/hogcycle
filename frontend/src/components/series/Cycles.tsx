@@ -23,6 +23,7 @@ import {
   parseAnchors,
   parseHorizon,
 } from "@/lib/cycles";
+import { Segmented } from "@/components/Segmented";
 import { readParams, writeParams } from "@/lib/urlState";
 import { unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
@@ -105,17 +106,13 @@ export function Cycles({ panel, locale }: Props) {
           onChange={(e) => setDraft(e.target.value)}
         />
         <button type="submit">{t.addButton}</button>
-        <span className="filter-label bar-gap">{t.horizon}</span>
-        {HORIZONS.map((h) => (
-          <button
-            type="button"
-            key={h}
-            aria-pressed={horizon === h}
-            onClick={() => setHorizon(h)}
-          >
-            {t.tick(h)}
-          </button>
-        ))}
+        <Segmented
+          label={t.horizon}
+          lead={t.horizon}
+          options={HORIZONS.map((h) => ({ value: h, label: t.tick(h) }))}
+          value={horizon}
+          onChange={setHorizon}
+        />
       </form>
       {problem && (
         <p className="hint" role="alert">

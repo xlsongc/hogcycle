@@ -14,6 +14,7 @@ import { fmt } from "@/charts/base/theme";
 import { nameOf, seriesPath, unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
 import { periodLabel, shortDate } from "@/lib/period";
+import { signedPct } from "@/lib/week";
 import { SectionHead } from "@/components/shell/SectionHead";
 
 const SHOWN = 8;
@@ -51,13 +52,7 @@ export function ReleaseFeed({
               <span className="num">{fmt(r.value, r.unit, locale)}</span>
               <span className="muted"> {unitOf(r.unit, locale)}</span>
             </span>
-            <span
-              className={
-                r.change ? `feed-change num dir-${r.change.pct < 0 ? "down" : "up"}` : "feed-change"
-              }
-            >
-              {r.change ? `${r.change.pct > 0 ? "+" : ""}${r.change.pct}%` : ""}
-            </span>
+            <span className="feed-change num">{r.change ? signedPct(r.change.pct) : ""}</span>
           </li>
         ))}
       </ol>

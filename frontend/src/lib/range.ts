@@ -8,7 +8,8 @@
 
 import { shiftMonths } from "./dates";
 
-export const PRESETS = ["all", "8y", "5y", "3y", "1y"] as const;
+/** Shortest first, as every price chart orders them (docs/adr/0044). */
+export const PRESETS = ["1y", "3y", "5y", "8y", "all"] as const;
 export type Preset = (typeof PRESETS)[number];
 
 const YEARS: Record<Preset, number | null> = { all: null, "8y": 8, "5y": 5, "3y": 3, "1y": 1 };

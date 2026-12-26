@@ -31,7 +31,6 @@
   }
 
   .ov-lede,
-  .series-about,
   main > header .sub,
   .page-head .sub {
     font-size: var(--text-base);
@@ -41,8 +40,54 @@
     margin-top: 40px;
   }
 
-  .signal-value b {
+  .signal-value b,
+  .quote-value b {
     font-size: var(--text-2xl);
+  }
+
+  /* ---------- charts and their controls ---------- */
+
+  .panel-chart.page {
+    height: 280px;
+  }
+
+  .chart-card > .chart-bar,
+  .chart-foot {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  /* The time range is the control a phone reader uses most: a whole row,
+     evenly split. */
+  .chart-bar > .range-control,
+  .chart-bar > .range-control .seg-field,
+  .chart-bar > .range-control .seg {
+    display: flex;
+    flex: 1 1 100%;
+  }
+
+  .range-control .seg button {
+    flex: 1;
+    padding: 5px 4px;
+  }
+
+  .chart-card > .chart-bar > :last-child:not(:first-child) {
+    margin-left: 0;
+  }
+
+  .overlay {
+    padding: 4px 8px 0;
+  }
+
+  .facts {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .facts > div,
+  .facts > div:last-child {
+    padding: 0 12px;
   }
 
   /* ---------- the nav ---------- */
@@ -91,8 +136,35 @@
     padding: 5px 8px;
   }
 
-  .wall-toolbar {
+  /* Three rows of controls would pin a third of the screen. Only the time
+     range and the ruler stay; the wrappers dissolve so that each sticks
+     within the page rather than within the bar. */
+  .wall-toolbar,
+  .wall-toolbar .chart-bar {
+    display: contents;
+  }
+
+  .wall-toolbar .as-of,
+  .wall-toolbar .chart-bar > .seg-field {
+    display: flex;
+    margin: 10px 0;
+  }
+
+  .wall-toolbar .range-control {
+    position: sticky;
     top: 88px;
+    z-index: 6;
+    height: 46px;
+    align-items: center;
+    background: var(--page);
+  }
+
+  .wall-toolbar .ruler {
+    position: sticky;
+    top: 134px;
+    z-index: 6;
+    background: var(--page);
+    border-bottom: 1px solid var(--grid);
   }
 
   /* ---------- the readings table as stacked rows ---------- */
@@ -128,29 +200,48 @@
     white-space: normal;
   }
 
-  /* Name across the row; value beside the status; the rest labelled. */
-  table.readings td:nth-child(1) {
+  /* Name across the row; the value beside its line; the moves on one line;
+     the position beside the date. */
+  table.readings tbody .c-name {
     grid-column: 1 / -1;
   }
 
-  table.readings td:nth-child(6) {
+  table.readings tbody .c-trend {
     grid-column: 2;
-    grid-row: 2;
-    text-align: right;
+    grid-row: 2 / span 2;
+    justify-self: end;
+    align-self: center;
+    width: 96px;
   }
 
-  /* Year-on-year and position share a line, the period below them. */
-  table.readings td:nth-child(3) {
+  table.readings tbody .c-value {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  table.readings tbody .c-change {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  table.readings tbody .c-yoy {
     grid-column: 1;
   }
 
-  table.readings td:nth-child(4) {
-    grid-column: 2;
-    justify-self: end;
+  /* Without a header above it, a dash says nothing. */
+  table.readings tbody .c-position:not(:has(.position)) {
+    display: none;
   }
 
-  table.readings td:nth-child(5) {
+  table.readings tbody .c-position {
     grid-column: 1 / -1;
+    padding-left: 0;
+  }
+
+  table.readings tbody .c-date {
+    grid-column: 2;
+    grid-row: 4;
+    justify-self: end;
     color: var(--muted);
   }
 

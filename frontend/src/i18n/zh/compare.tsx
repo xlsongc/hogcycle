@@ -10,7 +10,7 @@ export const compare: Pick<Dict, "compare" | "picker" | "overlay" | "lagScan"> =
     noLag: "不位移",
     forward: "前移",
     months: (n: number) => `${n} 个月`,
-    lagNote: <>把序列整体前移，看领先关系，比如能繁母猪前移 10–12 个月对照猪价。</>,
+    forwardBy: (n: number) => `前移 ${n} 个月`,
     share: "复制网址即可分享这个视图。",
     tableCaption: "图上序列的月度表，各用自己的单位：每月取最后一个观测值，只含窗口内，已计入位移。",
     tableNote: (rows: number) => `各用自己的单位，每月取最后一个读数，已计入位移 · 共 ${rows} 行`,

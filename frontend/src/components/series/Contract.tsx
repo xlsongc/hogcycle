@@ -12,12 +12,14 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Market } from "@/types/generated/wall";
+import { Segmented } from "@/components/Segmented";
 import { CurveHistoryChart } from "@/charts/CurveHistoryChart";
 import { fmt } from "@/charts/base/theme";
 import { staticPath, unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
 import { opening, standing, weeks, type Settle } from "@/lib/futures";
 import { signedPct } from "@/lib/week";
+import { Facts, type Fact } from "./Quote";
 import { readParams, writeParams } from "@/lib/urlState";
 
 type Props = {
@@ -75,17 +77,39 @@ export function Contract({ market, unit, main, day, locale }: Props) {
     undefined
   );
 
+  const facts: Fact[] = [
+    {
+      label: t.settledOn,
+      value: <span className="num">{life.delivered ? (record?.final_on ?? at.last.d) : at.last.d}</span>,
+    },
+    ...(life.delivered
+      ? far
+        ? [
+            { label: t.before(far.months), value: <span className="num">{n(far.v)}</span> },
+            { label: t.cols.vsFinal, value: <span className="num">{signedPct(far.err_pct)}</span> },
+          ]
+        : []
+      : [
+          {
+            label: t.cols.onWeek,
+            value: <span className="num">{at.weekPct == null ? "—" : signedPct(at.weekPct)}</span>,
+          },
+          { label: t.cols.vsFirst, value: <span className="num">{signedPct(at.sinceFirst)}</span> },
+        ]),
+  ];
+
   return (
     <section aria-labelledby="contract-h">
-      <h2 className="section" id="contract-h">
+      <h2 className="sr-only" id="contract-h">
         {t.contractHeading}
       </h2>
-      <div className="bar contract-pick">
-        {live.map((h) => (
-          <button key={h.delivery} aria-pressed={h.delivery === focus} onClick={() => pick(h.delivery)}>
-            {t.contract(h.delivery)}
-          </button>
-        ))}
+      <div className="contract-pick">
+        <Segmented
+          label={t.contractHeading}
+          options={live.map((h) => ({ value: h.delivery, label: t.contract(h.delivery) }))}
+          value={life.delivered ? null : life.delivery}
+          onChange={pick}
+        />
         {done.length > 0 && (
           <select
             className={life.delivered ? "on" : undefined}
@@ -103,17 +127,19 @@ export function Contract({ market, unit, main, day, locale }: Props) {
         )}
       </div>
 
-      <p className="contract-sum" aria-live="polite">
-        {life.delivered
-          ? t.doneSum(code, n(ref), record?.final_on ?? at.last.d, far && { months: far.months, v: n(far.v), pct: signedPct(far.err_pct) })
-          : t.liveSum(
-              code,
-              n(at.last.v),
-              at.last.d,
-              at.weekPct == null ? null : signedPct(at.weekPct),
-              signedPct(at.sinceFirst)
-            )}
-      </p>
+      <div className="quote" aria-live="polite">
+        <div className="quote-now">
+          <p className="quote-value">
+            <b>{n(life.delivered ? ref : at.last.v)}</b>
+            <span className="quote-unit">{unitOf(unit, locale)}</span>
+          </p>
+          <p className="move">
+            <b>{code}</b>
+            <span className="muted">{life.delivered ? t.finalCol : t.cols.settle}</span>
+          </p>
+        </div>
+        <Facts items={facts} />
+      </div>
 
       <div className="overlay-card">
         <div className="overlay-head">

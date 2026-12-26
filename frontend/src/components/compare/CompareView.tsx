@@ -14,12 +14,13 @@ import type { Panel } from "@/types/generated/wall";
 import { Overlay, type LagSpec } from "@/charts/Overlay";
 import { MAX_OVERLAY_SERIES } from "@/charts/base/theme";
 import { SeriesPicker } from "@/components/SeriesPicker";
-import { PRESETS, DEFAULT_RANGE, bounds, parseRange, rangeParams, type Range } from "@/lib/range";
+import { DEFAULT_RANGE, bounds, parseRange, rangeParams, type Range } from "@/lib/range";
 import { readParams, writeParams } from "@/lib/urlState";
 import { useAlign } from "@/lib/useAlign";
 import { nameOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
-import { Term } from "@/components/Term";
+import { AlignControl, RangeControl } from "@/components/ChartControls";
+import { Segmented } from "@/components/Segmented";
 import { TableView } from "@/components/TableView";
 import { LagScan } from "./LagScan";
 
@@ -119,81 +120,59 @@ export function CompareView({ panels, start, end, locale }: Props) {
         locale={locale}
       />
 
-      <div className="bar">
-        <span className="filter-label">{t.compare.lag}</span>
-        <button aria-pressed={!lag} onClick={() => setLag(null)}>
-          {t.compare.noLag}
-        </button>
-        {selected.map((id) => (
-          <button
-            key={id}
-            aria-pressed={lag?.id === id}
-            onClick={() => setLag({ id, months: lag?.months || DEFAULT_LAG.months })}
-          >
-            {nameFor(id)}
-          </button>
-        ))}
-      </div>
-      {lag && (
-        <div className="bar lag-slider">
-          <label className="filter-label" htmlFor="lag-months">
-            {t.compare.forward}
-          </label>
-          <input
-            id="lag-months"
-            type="range"
-            min={1}
-            max={MAX_LAG}
-            step={1}
-            value={lag.months}
-            onChange={(e) => setLag({ id: lag.id, months: Number(e.target.value) })}
+      <div className="chart-card">
+        <div className="chart-bar">
+          <div className="seg-field">
+            <Segmented
+              label={t.compare.lag}
+              lead={t.compare.lag}
+              options={[
+                { value: "", label: t.compare.noLag },
+                ...selected.map((id) => ({ value: id, label: nameFor(id) })),
+              ]}
+              value={lag?.id ?? ""}
+              onChange={(id) =>
+                setLag(id ? { id, months: lag?.months || DEFAULT_LAG.months } : null)
+              }
+            />
+            {lag && (
+              <span className="lag-slider">
+                <input
+                  type="range"
+                  aria-label={t.compare.forward}
+                  aria-valuetext={t.compare.months(lag.months)}
+                  min={1}
+                  max={MAX_LAG}
+                  step={1}
+                  value={lag.months}
+                  onChange={(e) => setLag({ id: lag.id, months: Number(e.target.value) })}
+                />
+                <output className="num">{t.compare.forwardBy(lag.months)}</output>
+              </span>
+            )}
+          </div>
+          <RangeControl
+            range={range}
+            onRange={setRange}
+            onReset={() => setRange(DEFAULT_RANGE)}
+            locale={locale}
           />
-          <output htmlFor="lag-months">
-            {t.compare.months(lag.months)}
-          </output>
         </div>
-      )}
-      <p className="section-note">{t.compare.lagNote}</p>
-
-      <div className="bar">
-        <span className="filter-label">{t.window.label}</span>
-        {PRESETS.map((p) => (
-          <button
-            key={p}
-            aria-pressed={range.kind === "preset" && range.preset === p}
-            onClick={() => setRange({ kind: "preset", preset: p })}
-          >
-            {t.window.ranges[p]}
-          </button>
-        ))}
-        <span className="hint num">
-          {min} → {max}
-        </span>
+        <Overlay
+          panels={panels}
+          selected={selected}
+          slots={slots}
+          min={min}
+          max={max}
+          lag={lag && selected.includes(lag.id) ? lag : null}
+          align={align}
+          locale={locale}
+        />
+        <div className="chart-foot">
+          <AlignControl align={align} onAlign={setAlign} locale={locale} />
+          <span className="hint">{t.compare.share}</span>
+        </div>
       </div>
-      <div className="bar">
-        <span className="filter-label">
-          <Term id="releaseVsPeriod" locale={locale}>
-            {t.overview.align}
-          </Term>
-        </span>
-        <button aria-pressed={align === "period"} onClick={() => setAlign("period")}>
-          {t.overview.alignPeriod}
-        </button>
-        <button aria-pressed={align === "release"} onClick={() => setAlign("release")}>
-          {t.overview.alignRelease}
-        </button>
-      </div>
-
-      <Overlay
-        panels={panels}
-        selected={selected}
-        slots={slots}
-        min={min}
-        max={max}
-        lag={lag && selected.includes(lag.id) ? lag : null}
-        align={align}
-        locale={locale}
-      />
       {lag && selected.includes(lag.id) && selected.length > 1 && (
         <LagScan
           lead={panels.find((p) => p.id === lag.id) as Panel}
@@ -205,7 +184,6 @@ export function CompareView({ panels, start, end, locale }: Props) {
           locale={locale}
         />
       )}
-      <p className="hint">{t.compare.share}</p>
       <TableView
         panels={selected
           .map((id) => panels.find((p) => p.id === id))

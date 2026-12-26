@@ -53,15 +53,21 @@ export function FuturesCurve({ curve, history, track, today, locale, index }: Pr
         locale={locale}
       />
       <div className="futures-card">
-        <p className="futures-answer">
-          {o.futuresSpread(
-            near.d.slice(0, 7),
-            n(near.v),
-            far.d.slice(0, 7),
-            n(far.v),
-            pct(far.v, near.v)
-          )}
-        </p>
+        <div className="futures-say">
+          <p className="futures-answer">
+            {o.futuresSpread(
+              near.d.slice(0, 7),
+              n(near.v),
+              far.d.slice(0, 7),
+              n(far.v),
+              pct(far.v, near.v)
+            )}
+          </p>
+          {six && <p>{o.futuresTrack(six.mean_abs_pct, six.mean_pct, six.n)}</p>}
+          <p>
+            <Link href={seriesPath(locale, curve.id)}>{o.futuresMore}</Link>
+          </p>
+        </div>
         <table className="futures-curve">
           <caption className="sr-only">{o.futuresCaption}</caption>
           <thead>
@@ -69,7 +75,7 @@ export function FuturesCurve({ curve, history, track, today, locale, index }: Pr
               <th scope="col">{o.futuresMonth}</th>
               <th scope="col" aria-hidden="true" />
               <th scope="col" className="num">
-                {o.futuresSettle}
+                {o.futuresSettle} <span>{unitOf(curve.unit, locale)}</span>
               </th>
               <th scope="col" className="num">
                 {o.futuresWeek}
@@ -94,10 +100,6 @@ export function FuturesCurve({ curve, history, track, today, locale, index }: Pr
             })}
           </tbody>
         </table>
-        {six && <p className="section-note">{o.futuresTrack(six.mean_abs_pct, six.mean_pct, six.n)}</p>}
-        <p className="hint">
-          {unitOf(curve.unit, locale)} · <Link href={seriesPath(locale, curve.id)}>{o.futuresMore}</Link>
-        </p>
       </div>
     </section>
   );

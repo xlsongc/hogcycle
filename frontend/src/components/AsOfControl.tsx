@@ -25,7 +25,7 @@ type Props = {
 export function AsOfControl({ day, onDay, min, max, locale }: Props) {
   const a = dict(locale).asOf;
   return (
-    <div className="bar as-of">
+    <div className={day ? "as-of on" : "as-of"} title={a.hint}>
       <label className="filter-label" htmlFor="asof">
         {a.label}
       </label>
@@ -43,7 +43,7 @@ export function AsOfControl({ day, onDay, min, max, locale }: Props) {
         }}
       />
       {day && <button onClick={() => onDay(null)}>{a.clear}</button>}
-      <span className="hint" id="asof-hint">
+      <span className={day ? "hint" : "sr-only"} id="asof-hint">
         {day ? a.banner(day) : a.hint}
       </span>
     </div>

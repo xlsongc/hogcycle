@@ -89,10 +89,6 @@ h2.section .kicker {
   margin: 0;
 }
 
-.filters {
-  margin: 0 0 20px;
-}
-
 .filter-label {
   font-size: var(--text-sm);
   color: var(--muted);
@@ -166,6 +162,10 @@ button.pick[aria-pressed="true"] {
   padding: 14px 18px 6px;
 }
 
+.overlay {
+  padding: 4px 18px 0;
+}
+
 .overlay-head {
   display: flex;
   align-items: baseline;
@@ -175,17 +175,44 @@ button.pick[aria-pressed="true"] {
   font-size: var(--text-sm);
 }
 
+.overlay-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 22px;
+  margin: 4px 0 10px;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.overlay-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.overlay-legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
 .overlay-chart {
-  height: 360px;
+  height: 380px;
+}
+
+.lag-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-sm);
 }
 
 .lag-slider input[type="range"] {
-  width: min(240px, 50vw);
+  width: 150px;
   accent-color: var(--ink);
-}
-
-.lag-slider + .section-note {
-  margin-top: 8px;
 }
 
 /* The day a page stands on (docs/adr/0025). Native date input, dressed like
@@ -202,11 +229,6 @@ input[type="date"] {
 input[type="date"]:hover,
 input[type="date"]:focus-visible {
   border-color: var(--axis);
-}
-
-.as-of .hint {
-  flex: 1 1 32ch;
-  max-width: 76ch;
 }
 
 /* A term's explanation, one press away (components/Term.tsx). The toggle is
@@ -307,28 +329,25 @@ input[type="date"]:focus-visible {
 
 /* In a toolbar row, a label whose note is open takes the whole row, so the
    note reads at full width and the buttons wrap below it. */
-.bar .filter-label:has(.term-note:not([hidden])) {
+.seg-field:has(.term-note:not([hidden])) {
+  flex-wrap: wrap;
+}
+
+.bar .filter-label:has(.term-note:not([hidden])),
+.seg-field .filter-label:has(.term-note:not([hidden])) {
   flex-basis: 100%;
 }
 
-/* The compare picker's filter: chosen series above, the full list below on
-   demand, so the chart is not pushed off a phone's first screens. */
-.picker-find {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
-
-.picker-find input {
-  flex: 1;
-  min-width: 0;
-  max-width: 320px;
+/* The filter sits in the row of chosen series; the full list opens below,
+   on demand, so the chart is not pushed off a phone's first screens. */
+.picker-group input {
+  width: 200px;
   font: var(--text-sm) var(--font-ui);
   color: var(--ink);
   background: var(--surface-1);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
-  padding: 7px 11px;
+  padding: 6px 11px;
 }
 
 .picker-list {
@@ -343,15 +362,20 @@ input[type="date"]:focus-visible {
 
 /* ---------- lag scan (compare) ---------- */
 
-.lag-scan p {
-  margin: 6px 0;
+.lag-scan .chart-card {
+  padding-bottom: 12px;
+}
+
+.lag-scan .chart-card > p {
+  margin: 6px 18px;
 }
 
 .lag-bars {
   width: 100%;
-  max-width: 560px;
+  max-width: 720px;
   height: auto;
   display: block;
+  padding: 0 18px;
 }
 
 .lag-zero {

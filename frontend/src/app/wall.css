@@ -98,7 +98,12 @@ a.panel-title:hover {
 }
 
 .panel-chart.hero {
-  height: 190px;
+  height: 210px;
+}
+
+/* A series' own chart (docs/adr/0044): the page is about it. */
+.panel-chart.page {
+  height: 360px;
 }
 
 /* ---------- reading beside the cursor ---------- */
@@ -163,8 +168,8 @@ a.panel-title:hover {
   border-bottom: 1px solid var(--grid);
 }
 
-.wall-toolbar .bar {
-  margin-top: 6px;
+.wall-toolbar .chart-bar {
+  padding: 8px 0 4px;
 }
 
 /* One pixel of border either side, matching the wall's, so the ruler's ticks

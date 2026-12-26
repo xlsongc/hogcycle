@@ -16,6 +16,7 @@ import { fmt } from "@/charts/base/theme";
 import { SeriesBody } from "@/components/series/SeriesBody";
 import { nameOf, pathOf, seriesPath, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
+import { periodLabel } from "@/lib/period";
 import { tierVars } from "@/lib/tier";
 import { Glossary } from "@/components/Glossary";
 import type { TermId } from "@/i18n/en/terms";
@@ -63,7 +64,6 @@ export function SeriesPage({
   const t = dict(locale);
   const s = t.series;
   const zh = locale === "zh";
-  const name = nameOf(panel, locale);
   const about = panel.about;
   const termIds: TermId[] = TERMS_OF[panel.id] ?? [];
 
@@ -74,46 +74,6 @@ export function SeriesPage({
         <span aria-hidden="true"> / </span>
         <span className="series-tier">{t.chart.tierNote[panel.tier]}</span>
       </p>
-      <header className="series-head">
-        <h1>{name}</h1>
-        {about && <p className="series-about">{zh ? about.about_zh : about.about_en}</p>}
-        {about && (
-          <p className="muted">
-            {s.publisher}: {zh ? about.publisher_zh : about.publisher_en}
-            {" · "}
-            {about.url ? (
-              <a href={about.url} rel="noopener noreferrer">
-                {s.sourcePage}
-              </a>
-            ) : (
-              s.noUrl
-            )}
-          </p>
-        )}
-        {panel.tier !== "market" && panel.tier !== "equity" && panel.forecast ? (
-          <p className="muted">{s.forecast}</p>
-        ) : panel.tier !== "market" && panel.tier !== "equity" && panel.in_wall === false ? (
-          <p className="muted">{s.retired}</p>
-        ) : null}
-        {earlier && (
-          <p className="muted">
-            {s.caliberEarlier(
-              panel.caliber?.from?.slice(0, 7) ?? null,
-              <Link href={seriesPath(locale, earlier.id)}>{nameOf(earlier, locale)}</Link>
-            )}
-          </p>
-        )}
-        {later && (
-          <p className="muted">
-            {s.caliberLater(
-              panel.caliber?.until?.slice(0, 7) ?? null,
-              <Link href={seriesPath(locale, later.id)}>{nameOf(later, locale)}</Link>
-            )}
-          </p>
-        )}
-        {termIds.length > 0 && <Glossary ids={termIds} locale={locale} />}
-      </header>
-
       <SeriesBody
         panel={panel}
         reading={r}
@@ -123,6 +83,46 @@ export function SeriesPage({
         locale={locale}
         market={market}
         main={main}
+        about={
+          <>
+            {about && <p className="series-about">{zh ? about.about_zh : about.about_en}</p>}
+            {about && (
+              <p className="muted">
+                {zh ? about.publisher_zh : about.publisher_en}
+                {" · "}
+                {about.url ? (
+                  <a href={about.url} rel="noopener noreferrer">
+                    {s.sourcePage}
+                  </a>
+                ) : (
+                  s.noUrl
+                )}
+              </p>
+            )}
+            {panel.tier !== "market" && panel.tier !== "equity" && panel.forecast ? (
+              <p className="muted">{s.forecast}</p>
+            ) : panel.tier !== "market" && panel.tier !== "equity" && panel.in_wall === false ? (
+              <p className="muted">{s.retired}</p>
+            ) : null}
+            {earlier && (
+              <p className="muted">
+                {s.caliberEarlier(
+                  panel.caliber?.from?.slice(0, 7) ?? null,
+                  <Link href={seriesPath(locale, earlier.id)}>{nameOf(earlier, locale)}</Link>
+                )}
+              </p>
+            )}
+            {later && (
+              <p className="muted">
+                {s.caliberLater(
+                  panel.caliber?.until?.slice(0, 7) ?? null,
+                  <Link href={seriesPath(locale, later.id)}>{nameOf(later, locale)}</Link>
+                )}
+              </p>
+            )}
+            {termIds.length > 0 && <Glossary ids={termIds} locale={locale} />}
+          </>
+        }
       >
         <div className="ov-two">
           <section aria-labelledby="release-h">
@@ -141,6 +141,16 @@ export function SeriesPage({
                     panel.release_lag.n
                   )
                 : s.releaseNone}
+              {r?.next_release && (
+                <>
+                  {zh ? "" : " "}
+                  {s.releaseNext(
+                    periodLabel(r.next_release.period, r.granularity ?? "", locale),
+                    r.next_release.usual,
+                    r.next_release.by
+                  )}
+                </>
+              )}
             </p>
           </section>
 

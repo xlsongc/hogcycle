@@ -67,7 +67,9 @@ export type PanelChartProps = {
   max: string;
   locale: Locale;
   showAxisLabels?: boolean;
-  size?: "short" | "tall" | "hero";
+  /** `short` and `tall` are the wall's; `hero` pairs two on a page; `page`
+   *  is a series' own chart. */
+  size?: "short" | "tall" | "hero" | "page";
   /** Draw the series this many months later than it happened. The header
    *  still reports the date the value describes. */
   shift?: number;
@@ -151,6 +153,7 @@ export function PanelChart({
       }),
     };
   }, [panel, source, align, shift]);
+  const fine = size === "hero" || size === "page";
   const markerDate = marker?.date;
   const markerLabel = marker?.label;
 
@@ -171,6 +174,7 @@ export function PanelChart({
           width: el.clientWidth,
           marker: mark,
           startNote,
+          fine,
         })
       );
     render();
@@ -307,7 +311,7 @@ export function PanelChart({
       window.removeEventListener("hogcycle:theme", render);
       chart.dispose();
     };
-  }, [panel, source, plotted, group, min, max, showAxisLabels, locale, markerDate, markerLabel]);
+  }, [panel, source, plotted, group, min, max, showAxisLabels, fine, locale, markerDate, markerLabel]);
 
   const revisedCount = (d: string) =>
     panel.revisions.find((r) => r.d === d)?.prints.length ?? 0;
@@ -331,7 +335,8 @@ export function PanelChart({
       style={tierVars(panel.tier)}
     >
       <div className="panel-head">
-        {href ? (
+        {/* A series' own page has said its name and tier already. */}
+        {size === "page" ? null : href ? (
           <Link className="panel-title" href={href}>
             {name}
           </Link>
@@ -352,9 +357,11 @@ export function PanelChart({
             <span>{t.chart.noneNear}</span>
           )}
         </span>
-        <span className="panel-tier" title={t.chart.tierNote[panel.tier]}>
-          {t.tier[panel.tier]}
-        </span>
+        {size !== "page" && (
+          <span className="panel-tier" title={t.chart.tierNote[panel.tier]}>
+            {t.tier[panel.tier]}
+          </span>
+        )}
       </div>
       <div className="panel-body">
         <div

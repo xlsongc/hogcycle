@@ -19,7 +19,7 @@
 
 import { useId, useState } from "react";
 import type { Panel } from "@/types/generated/wall";
-import { MAX_OVERLAY_SERIES, slotColor } from "@/charts/base/theme";
+import { MAX_OVERLAY_SERIES, OVERLAY_SLOTS } from "@/charts/base/theme";
 import { nameOf, unitOf, type Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
 import { find } from "@/lib/search";
@@ -68,10 +68,14 @@ export function SeriesPicker({ panels, selected, slots, onToggle, locale }: Prop
       >
         <i
           className="pick-dot"
-          style={{
-            background: on && slot != null ? slotColor(slot) : "transparent",
-            borderColor: on && slot != null ? slotColor(slot) : "var(--axis)",
-          }}
+          // The variable, not its resolved value. The prerendered page has
+          // no computed style to resolve, so every dot fell back to the
+          // first slot's blue, and hydration kept it.
+          style={
+            on && slot != null
+              ? { background: `var(${OVERLAY_SLOTS[slot]})`, borderColor: `var(${OVERLAY_SLOTS[slot]})` }
+              : undefined
+          }
         />
         {nameOf(panel, locale)}
       </button>
@@ -81,17 +85,10 @@ export function SeriesPicker({ panels, selected, slots, onToggle, locale }: Prop
   return (
     <div className="picker">
       <div className="picker-group">
-        <span className="picker-tier">{t.picker.chosen}</span>
         {selected.flatMap((id) => {
           const panel = panels.find((p) => p.id === id);
           return panel ? [chip(panel)] : [];
         })}
-        <span className="hint">
-          {t.picker.selected(selected.length, MAX_OVERLAY_SERIES)}
-          {atCap ? t.picker.atCap : ""}
-        </span>
-      </div>
-      <div className="picker-find">
         <input
           type="search"
           value={query}
@@ -100,9 +97,13 @@ export function SeriesPicker({ panels, selected, slots, onToggle, locale }: Prop
           aria-controls={list}
           onChange={(e) => setQuery(e.target.value)}
         />
-        <button aria-expanded={all} aria-controls={list} onClick={() => setAll(!all)}>
+        <button type="button" aria-expanded={all} aria-controls={list} onClick={() => setAll(!all)}>
           {all ? t.picker.hideAll : t.picker.showAll(panels.length)}
         </button>
+        <span className="hint">
+          {t.picker.selected(selected.length, MAX_OVERLAY_SERIES)}
+          {atCap ? t.picker.atCap : ""}
+        </span>
       </div>
       <div id={list} className="picker-list" hidden={!open}>
         {TIER_ORDER.map((tier) => {

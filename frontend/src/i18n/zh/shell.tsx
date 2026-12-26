@@ -60,7 +60,7 @@ export const shell: Pick<
   },
 
   asOf: {
-    label: "站在",
+    label: "回看某天",
     clear: "回到今天",
     hint: "只显示某个过去日子之前已经发布的数据。",
     banner: (day: string) => (
@@ -87,7 +87,7 @@ export const shell: Pick<
 
   window: {
     label: "时间窗口",
-    ranges: { all: "全部", "8y": "近 8 年", "5y": "近 5 年", "3y": "近 3 年", "1y": "近 1 年" },
+    ranges: { "1y": "1 年", "3y": "3 年", "5y": "5 年", "8y": "8 年", all: "全部" },
     stamp: (known: string, start: string, end: string) =>
       `知识时点 ${known} · 数据窗口 ${start} → ${end}`,
   },

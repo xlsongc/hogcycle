@@ -83,7 +83,7 @@ export const shell = {
 
   window: {
     label: "Window",
-    ranges: { all: "All", "8y": "8Y", "5y": "5Y", "3y": "3Y", "1y": "1Y" },
+    ranges: { "1y": "1Y", "3y": "3Y", "5y": "5Y", "8y": "8Y", all: "All" },
     stamp: (known: string, start: string, end: string) =>
       `Knowledge as of ${known} · data window ${start} → ${end}`,
   },

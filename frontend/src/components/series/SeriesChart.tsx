@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * One series, large, with its whole history in reach: the window presets the
- * wall has, and — where the source dates its releases — the choice to place
- * each reading at the day it was published.
+ * One series, large, in a card that carries its own controls (docs/adr/0044):
+ * the unit it is read in, the window, and, where the source dates its
+ * releases, whether a reading sits at its period or the day it was published.
  *
  * Opens on all history, unlike the wall. On the wall five years keeps
  * seventeen panels comparable; here the reader came for this series, and the
@@ -14,13 +14,14 @@ import { useEffect, useMemo, useState } from "react";
 import { useAlign } from "@/lib/useAlign";
 import type { Panel } from "@/types/generated/wall";
 import { PanelChart } from "@/charts/PanelChart";
-import { DEFAULT_RANGE, PRESETS, bounds, parseRange, rangeParams, type Range } from "@/lib/range";
+import { DEFAULT_RANGE, bounds, parseRange, rangeParams, type Range } from "@/lib/range";
 import { readParams, writeParams } from "@/lib/urlState";
 import { windowStats } from "@/lib/windowStats";
 import { UNITS, parseUnits, transform, unitAfter, type Units } from "@/lib/transform";
 import type { Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
-import { Term } from "@/components/Term";
+import { AlignControl, RangeControl } from "@/components/ChartControls";
+import { Segmented } from "@/components/Segmented";
 import { WindowFacts } from "./WindowFacts";
 
 const GROUP = "hogcycle-series";
@@ -82,69 +83,37 @@ export function SeriesChart({ panel, start, end, asOf = null, locale }: Props) {
     ? { date: end, label: t.overview.today }
     : null;
 
+  const reset = () => setRange(DEFAULT_RANGE);
+
   return (
-    <div className="thesis">
-      <div className="bar">
-        <span className="filter-label">{t.window.label}</span>
-        {PRESETS.map((p) => (
-          <button
-            key={p}
-            aria-pressed={range.kind === "preset" && range.preset === p}
-            onClick={() => setRange({ kind: "preset", preset: p })}
-          >
-            {t.window.ranges[p]}
-          </button>
-        ))}
-        {range.kind === "custom" && (
-          <button onClick={() => setRange(DEFAULT_RANGE)}>
-            {t.wall.reset}
-          </button>
+    <div className="chart-card">
+      <div className="chart-bar">
+        {/* A forecast's changes are USDA's arithmetic, not a reading. */}
+        {!panel.forecast && (
+          <Segmented
+            label={t.units.label}
+            options={UNITS.map((u) => ({ value: u, label: t.units[u] }))}
+            value={units}
+            onChange={setUnits}
+          />
         )}
-        {panel.release_lag && (
-          <>
-            <span className="filter-label bar-gap">
-              <Term id="releaseVsPeriod" locale={locale}>
-                {t.overview.align}
-              </Term>
-            </span>
-            <button aria-pressed={align === "period"} onClick={() => setAlign("period")}>
-              {t.overview.alignPeriod}
-            </button>
-            <button aria-pressed={align === "release"} onClick={() => setAlign("release")}>
-              {t.overview.alignRelease}
-            </button>
-          </>
-        )}
+        <RangeControl range={range} onRange={setRange} onReset={reset} locale={locale} />
       </div>
-      {!panel.forecast && (
-      <div className="bar">
-        <span className="filter-label">{t.units.label}</span>
-        {UNITS.map((u) => (
-          <button key={u} aria-pressed={units === u} onClick={() => setUnits(u)}>
-            {t.units[u]}
-          </button>
-        ))}
-      </div>
-      )}
-      <div className="wall">
-        <PanelChart
-          panel={drawn}
-          group={GROUP}
-          min={min}
-          max={max}
-          align={align}
-          marker={marker}
-          startNote={
-            align === "release" ? t.chart.datedFrom : asOf ? t.asOf.startsAt : undefined
-          }
-          size="hero"
-          showAxisLabels
-          locale={locale}
-          onZoom={(a, b) => setRange({ kind: "custom", min: a, max: b })}
-          onReset={() => setRange(DEFAULT_RANGE)}
-        />
-      </div>
-      {chosen ? (
+      <PanelChart
+        panel={drawn}
+        group={GROUP}
+        min={min}
+        max={max}
+        align={align}
+        marker={marker}
+        startNote={align === "release" ? t.chart.datedFrom : asOf ? t.asOf.startsAt : undefined}
+        size="page"
+        showAxisLabels
+        locale={locale}
+        onZoom={(a, b) => setRange({ kind: "custom", min: a, max: b })}
+        onReset={reset}
+      />
+      {chosen && (
         <WindowFacts
           stats={stats}
           unit={drawn.unit}
@@ -153,9 +122,11 @@ export function SeriesChart({ panel, start, end, asOf = null, locale }: Props) {
           pct={units === "level"}
           locale={locale}
         />
-      ) : (
-        <p className="hint window-hint">{t.span.hint}</p>
       )}
+      <div className="chart-foot">
+        {panel.release_lag && <AlignControl align={align} onAlign={setAlign} locale={locale} />}
+        <span className="hint">{t.span.hint}</span>
+      </div>
     </div>
   );
 }

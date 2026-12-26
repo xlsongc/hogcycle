@@ -15,6 +15,8 @@ import "../overview.css";
 import "../market.css";
 import "../series.css";
 import "../controls.css";
+import "../chart.css";
+import "../cards.css";
 import "../search.css";
 import "../tools.css";
 import "../week.css";

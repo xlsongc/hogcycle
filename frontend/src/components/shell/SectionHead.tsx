@@ -16,20 +16,32 @@ type Props = {
   title: ReactNode;
   note?: ReactNode;
   method?: ReactNode;
+  /** A way on from the section, at the far end of its heading's line. */
+  aside?: ReactNode;
   locale: Locale;
 };
 
-export function SectionHead({ id, index, title, note, method, locale }: Props) {
+export function SectionHead({ id, index, title, note, method, aside, locale }: Props) {
+  const heading = (
+    <h2 className="section" id={id}>
+      {index && (
+        <span className="kicker" aria-hidden="true">
+          {index}
+        </span>
+      )}
+      <span>{title}</span>
+    </h2>
+  );
   return (
     <>
-      <h2 className="section" id={id}>
-        {index && (
-          <span className="kicker" aria-hidden="true">
-            {index}
-          </span>
-        )}
-        <span>{title}</span>
-      </h2>
+      {aside ? (
+        <div className="section-row">
+          {heading}
+          <span className="section-aside">{aside}</span>
+        </div>
+      ) : (
+        heading
+      )}
       {note && <p className="section-note">{note}</p>}
       {method && (
         <details className="method">

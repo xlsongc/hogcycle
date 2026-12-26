@@ -13,7 +13,7 @@
 import { useEffect, useRef } from "react";
 import type { History } from "@/types/generated/wall";
 import { echarts } from "./base/echarts";
-import { fmt } from "./base/theme";
+import { fmt, fmtTick } from "./base/theme";
 import { NUM_PX, cssVar, labelPx, chartFont, tierColor } from "./base/ink";
 import type { Locale } from "@/i18n/locale";
 import { dict } from "@/i18n/dict";
@@ -121,7 +121,7 @@ export function CurveHistoryChart({ history, unit, locale, focus, whole, onPick 
               color: muted,
               fontSize: NUM_PX,
               fontFamily: chartFont(),
-              formatter: (v: number) => fmt(v, unit, locale),
+              formatter: (v: number) => fmtTick(v, locale),
             },
           },
           series: history.map((h) => {
