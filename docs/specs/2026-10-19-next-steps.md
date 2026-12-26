@@ -57,22 +57,35 @@ Later on 10-20 the site went past the phase-2 plan, on the owner's ask
 estimate (ADR-0034), the futures market as its own tier (ADR-0035), units,
 seasons and a lag scan on the pages, and Atom feeds and a JSON index.
 
-## Direction, agreed with the owner on 10-29
+## Direction, discussed with the owner on 10-29
 
-- The readers worth building for are analysts, researchers, journalists and
-  readers outside China, not farms: the owner is not in the trade, and a
-  github.io site is hard to reach from the mainland (no Google, Baidu barely
-  indexes it). No more tools for an imagined farmer.
-- The site's place is China's official hog data, free, in both languages,
+What the owner said:
+
+- Not a farm tool: "你要养猪吗". The owner is not in the trade. Do not
+  build for an imagined farmer.
+- The copy should be short and practical, without teaching the reader
+  (ADR-0041).
+- 猪粮比价: keep it, and look for a replacement source at 12-17. Done on
+  12-26: it comes from 发改委价格监测中心's own weekly report (ADR-0045).
+
+My assessments, not decided by the owner:
+
+- The readers are probably analysts, researchers, journalists and readers
+  outside China. A github.io site is hard to reach from the mainland: there
+  is no Google there, and Baidu barely indexes it.
+- The site's place is China's official hog data: free, in both languages,
   sourced and clean, with release dates and the futures record. Breadth and
-  speed belong to Mysteel, 卓创 and Wind; do not compete there.
-- Judged not worth building: listed companies' monthly sales (新华财经 and
-  财联社 summarise them the day they come out, Wind has them, and 牧原 files
-  in English in Hong Kong); a 补栏 calculator; the sow backtest as a page
-  (item 4 below: 55 editions never revised, quarterly only since late 2025,
-  about three cycles of history). At most a one-line fact on the sow page.
-- Copy: say what a number is and when; never what it is not (ADR-0041).
-- Until Search Console shows who comes, prefer upkeep over new features.
+  speed belong to Mysteel, 卓创 and Wind.
+- The sow backtest as a page is weak. The series has never been revised in
+  55 editions, has been published quarterly only since late 2025, and has
+  about three cycles of history. At most it is worth a one-line fact on the
+  sow page.
+- Listed companies' monthly sales: the edge is small. 新华财经 and 财联社
+  summarise them the day they come out, Wind has them, and 牧原 files in
+  English in Hong Kong. What the site could add is one downloadable history
+  across companies, set against the national figures. **Open: the owner has
+  not ruled it out.**
+- Until Search Console shows who comes, upkeep is safer than new features.
 
 ## Tomorrow, in order
 
