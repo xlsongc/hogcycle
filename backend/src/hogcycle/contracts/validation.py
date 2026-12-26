@@ -52,9 +52,11 @@ def validate(
         # it ended. Either check failing means the period parser or the
         # release-date parser misread something, and either would hand a
         # backtest a value from the future. A forecast is the exception by
-        # definition, which the indicator has to declare.
-        today = dt.datetime.now(dt.UTC).date()
-        ahead = [o for o in obs if o.obs_date > today + dt.timedelta(days=1)]
+        # definition, which the indicator has to declare. "Future" is judged
+        # from when the batch was fetched, so a batch reads the same whenever
+        # it is checked.
+        day = dt.timedelta(days=1)
+        ahead = [o for o in obs if o.obs_date > o.fetched_at.date() + day]
         if ahead:
             raise ValidationError(
                 f"{len(ahead)} obs_date(s) in the future, e.g. {ahead[0].obs_date}; "

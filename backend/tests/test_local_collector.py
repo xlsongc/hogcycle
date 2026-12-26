@@ -103,3 +103,15 @@ def test_a_commit_that_could_not_be_pushed_goes_out_on_the_next_quiet_day(world,
     assert done.returncode == 0 and "pushed" in done.stdout
     git(seed, "pull", "--quiet", "origin", "main")
     assert (seed / "data/late").exists()
+
+
+def test_the_version_on_main_is_the_one_that_runs(world, tmp_path):
+    seed, clone = world
+    script = seed / "scripts/local-collector/collect.sh"
+    script.parent.mkdir(parents=True)
+    script.write_text("#!/bin/bash\necho the fixed one\n")
+    git(seed, "add", ".")
+    git(seed, "commit", "--quiet", "-m", "fix")
+    git(seed, "push", "--quiet", "origin", "main")
+    done = collect(tmp_path / "remote.git", clone)
+    assert done.returncode == 0 and done.stdout.endswith("the fixed one\n")

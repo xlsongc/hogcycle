@@ -29,7 +29,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e "./backend[dev]"
-      - run: cd backend && pytest -q
       # Exits non-zero only when a whole source is unreachable, never for a
       # single flaky series. The steps below run either way: a bad source is
       # a reason to go red, not a reason to throw away what did collect.
@@ -51,6 +50,14 @@ jobs:
           # Another run may have landed while this one collected.
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push
+
+      # After the commit, not before the collection: CI has already passed this
+      # code, so here a test can only fail for a reason outside it, and one
+      # bound to the year 2026 would have stopped every collection from
+      # 2027-01-01 (ADR-0043).
+      - name: Tests, against today's date and today's dependencies
+        if: always()
+        run: cd backend && pytest -q
 
       # Deliberately after the commit: a stale series is an alarm about the
       # source, not a reason to throw away the data this run did collect.

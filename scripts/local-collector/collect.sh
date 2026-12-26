@@ -17,6 +17,7 @@ set -euo pipefail
 REPO="${HOGCYCLE_REPO:-https://github.com/xlsongc/hogcycle.git}"
 HOME_DIR="${HOGCYCLE_COLLECTOR_HOME:-$HOME/.hogcycle-collector}"
 PY="${HOGCYCLE_PYTHON:-python3}"
+SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
 
 log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 
@@ -26,7 +27,7 @@ log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*"; }
 # life. On power it keeps the machine awake; on battery with the lid shut
 # macOS may still sleep, and the run finishes at the next wake, as before.
 if [[ -z "${HOGCYCLE_AWAKE:-}" ]] && command -v caffeinate >/dev/null; then
-  HOGCYCLE_AWAKE=1 exec caffeinate -is /bin/bash "$0" "$@"
+  HOGCYCLE_AWAKE=1 exec caffeinate -is /bin/bash "$SELF" "$@"
 fi
 
 if ! "$PY" -c 'import sys; sys.exit(sys.version_info < (3, 11))' 2>/dev/null; then
@@ -86,6 +87,16 @@ if has_new_data; then
   log "committed what an interrupted run left: $(git show --stat --format= | tail -1)"
 fi
 git pull --quiet --rebase origin main
+
+# launchd runs the copy in the checkout it was installed from, which may be
+# weeks behind. Hand over to the one main has, so a fix that was pushed is
+# running the next morning (ADR-0043). The pull stays with this copy: a broken
+# script on main can still be replaced by a push.
+CURRENT="$HOME_DIR/scripts/local-collector/collect.sh"
+if [[ -z "${HOGCYCLE_HANDED_OVER:-}" && -f "$CURRENT" ]] && ! cmp -s "$SELF" "$CURRENT"; then
+  log "running main's version of this script"
+  HOGCYCLE_HANDED_OVER=1 exec /bin/bash "$CURRENT" "$@"
+fi
 
 if [[ ! -x .venv/bin/hogcycle ]] || [[ backend/pyproject.toml -nt .venv/.installed ]]; then
   log "installing the backend into .venv"

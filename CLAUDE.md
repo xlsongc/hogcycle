@@ -182,6 +182,7 @@ hogcycle replay                      # re-parse every bronze snapshot, zero HTTP
 hogcycle collect --reach anywhere    # what the GitHub run collects
 hogcycle collect --indicator lh_futures_curve --contracts-back 62   # expired contracts too, once
 scripts/local-collector/collect.sh   # the `reach: cn` sources, from an ordinary network
+scripts/repair/check.sh              # anything to repair? issues, workflow runs, the local collector
 gh workflow run probe.yml -f indicators=a,b   # does a source answer a GitHub runner? keeps nothing
 hogcycle status                      # coverage, latest obs_date, and age per series; source
                                      # groups with their last run (data/runs, ADR-0028)
@@ -248,3 +249,4 @@ so you do not have to re-derive them.
 | 0040 | A link carries its page: canonical, hreflang and card on every page (`lib/site.ts`), a sitemap, a bilingual 404, an issue copied as text; the calculator keeps the farm's numbers in the browser and draws the curve against the cost |
 | 0041 | One futures contract at a time (picker, its line among the others, its weeks; every contract's daily settles in `data/futures/lh_contracts.csv`); the market tier's page facts; the copy says what the numbers are, not what they are not |
 | 0042 | An interrupted local run is finished by the next one; akshare is pinned and its renames are mapped in the adapter; listed futures contracts are told by their places |
+| 0043 | A daily Claude session works the open issues (`docs/runbooks/repair.md`): mechanical faults are fixed and pushed, judgement goes to the owner; the local collector runs main's script |
