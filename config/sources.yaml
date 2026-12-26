@@ -297,22 +297,14 @@ indicators:
     unit: ratio
     lo: 1.0
     hi: 25.0
-    adapter: akshare
+    adapter: ndrc_weekly
     reach: cn
-    call: {fn: futures_hog_supply, symbol: 猪粮比价}
-    upstream_dark:
-      acknowledged: 2026-10-11
-      review_by: 2026-12-31
-      reason: >
-        玄田这张周度表最后一行是 2026-08-19，之后照常返回旧数据，同站日频表照常
-        更新。一手来源是发改委价格监测中心的周报，但它在中国价格信息网上只以
-        图片发布，最新公开一期是 2026-06-24 的数据（2026-06-29 发布），没有
-        可机读的一手源。总览页的利润读数已改用 hog_corn_ratio_county（农业农村部
-        500 县同一采集日的生猪价 ÷ 玉米价，gold 计算，口径不同、名字也不同）。
-        到 review_by 若仍无可机读来源，按封存处理。
+    call: {report: hog_corn}
+    extract: {value: 猪粮比价}
     notes: >
-      官方调控触发线 5:1（过度下跌一级预警）。历史深度约 6 年，是一期里
-      养殖利润的代理指标 —— 真实测算要等农业农村部 500 县同口径成本数据接入。
+      发改委价格监测中心周报，每周三采价，2017-09-20 起。官方调控触发线 5:1
+      （过度下跌一级预警）就定义在这个口径上。2026-12-26 之前经玄田镜像取得，
+      镜像停在 2026-08-19；两边重合的 309 周逐周一致（ADR-0045）。
 
   - id: corn_price_county
     name_zh: 玉米价格（500县集贸）

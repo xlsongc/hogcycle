@@ -12,6 +12,7 @@ from ..collectors.failures import ADVICE, BLOCKED
 from ..collectors.futures import FuturesCurveAdapter
 from ..collectors.moa import MoaAdapter
 from ..collectors.moa_weekly import MoaWeeklyAdapter
+from ..collectors.ndrc_weekly import NdrcWeeklyAdapter
 from ..collectors.usda_psd import UsdaPsdAdapter
 from ..export.contract import DEFAULT_OUT, SCHEMA_PATH, write_contract
 from ..export.contracts_csv import DEFAULT_PATH as CONTRACTS_CSV
@@ -80,8 +81,9 @@ def _parser() -> argparse.ArgumentParser:
         "--weekly-pages",
         type=int,
         default=2,
-        help="collect: how many 畜牧兽医局 监测预警 list pages to read "
-        "(default 2, about eight weeks; 25 is the whole list, back to 2021-12)",
+        help="collect: how many list pages of the weekly reports to read "
+        "(default 2). 畜牧兽医局: about eight weeks, 25 is the whole list, back "
+        "to 2021-12. 发改委价格监测中心: twenty weeks, 46 reach 2017-09",
     )
     p.add_argument(
         "--contracts-back",
@@ -139,6 +141,7 @@ def main(argv: list[str] | None = None) -> int:
             "akshare": AkshareAdapter(),
             "moa": MoaAdapter(months_back=args.months_back),
             "moa_weekly": MoaWeeklyAdapter(pages=args.weekly_pages),
+            "ndrc_weekly": NdrcWeeklyAdapter(pages=args.weekly_pages),
             "usda_psd": UsdaPsdAdapter(),
             "futures_curve": FuturesCurveAdapter(back=args.contracts_back),
         }
@@ -205,6 +208,7 @@ def main(argv: list[str] | None = None) -> int:
             "akshare": AkshareAdapter(),
             "moa": MoaAdapter(),
             "moa_weekly": MoaWeeklyAdapter(),
+            "ndrc_weekly": NdrcWeeklyAdapter(),
             "usda_psd": UsdaPsdAdapter(),
             "futures_curve": FuturesCurveAdapter(),
         }

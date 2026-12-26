@@ -19,7 +19,7 @@ export const terms = {
       },
       hogCornRatio: {
         label: "the hog-to-corn ratio and its 5:1 line",
-        body: "Hog price divided by corn price. The 5:1 line belongs to the NDRC ratio; the 500-county ratio runs about 0.26 lower and has no line.",
+        body: "Hog price divided by corn price. The 5:1 line belongs to the NDRC ratio; the 500-county ratio runs about 0.23 lower and has no line.",
       },
       releaseVsPeriod: {
         label: "period and release date",

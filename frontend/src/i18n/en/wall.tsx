@@ -28,7 +28,7 @@ export const wall = {
         survey; each caliber is its own series.
       </>,
       <>
-        The 500-county hog-to-corn ratio runs about 0.26 below the NDRC ratio, so the 5:1 line is
+        The 500-county hog-to-corn ratio runs about 0.23 below the NDRC ratio, so the 5:1 line is
         not drawn on it.
       </>,
       <>

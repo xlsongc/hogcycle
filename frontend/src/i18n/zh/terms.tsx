@@ -21,7 +21,7 @@ export const terms: Pick<Dict, "terms"> = {
       },
       hogCornRatio: {
         label: "猪粮比价和 5:1 线",
-        body: "生猪价格除以玉米价格。5:1 线属于发改委口径；500 县比价平均低约 0.26，不画这条线。",
+        body: "生猪价格除以玉米价格。5:1 线属于发改委口径；500 县比价平均低约 0.23，不画这条线。",
       },
       releaseVsPeriod: {
         label: "时期与发布日",

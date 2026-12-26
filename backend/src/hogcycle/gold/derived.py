@@ -7,13 +7,12 @@
     profit_per_head_est     a scale farm's profit per hog and the hog price it
     breakeven_price_est     breaks even at, estimated weekly (gold/estimate.py)
 
-The hog-to-corn ratio is the margin reading the cycle turns on, and the
-official one — 发改委价格监测中心's weekly 猪粮比价 — has no machine-readable
-primary source: it is published as an image, and the newest public issue is
-for 2026-06-24 (config/sources.yaml, hog_corn_ratio). The 500-county report
-prints both prices on the same collection day, so their quotient needs no
-alignment across sources, no unit conversion and no guess about which day
-pairs with which. That makes it a ratio this layer can compute honestly.
+The hog-to-corn ratio is the margin reading the cycle turns on. The official
+one is 发改委价格监测中心's weekly 猪粮比价 (config/sources.yaml,
+hog_corn_ratio). The 500-county report prints both prices on the same
+collection day, so their quotient needs no alignment across sources, no unit
+conversion and no guess about which day pairs with which. That makes it a
+ratio this layer can compute honestly, on a second survey.
 
 It is not the 发改委 number, and the name says so. Over the 230 weeks both
 cover (2021-12 to 2026-08) the two move together — correlation 0.996 — but

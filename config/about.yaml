@@ -85,12 +85,12 @@ series:
 
   hog_corn_ratio:
     publisher:
-      zh: 国家发展改革委价格监测中心（经玄田数据镜像）
-      en: NDRC Price Monitoring Center (via the Xuantian Data mirror)
-    url: https://www.chinaprice.cn/
+      zh: 国家发展改革委价格监测中心，生猪出场价与玉米价格周报
+      en: NDRC Price Monitoring Center, weekly hog and corn price report
+    url: https://www.jgjcndrc.org.cn/list?clmId=1832298113994649601&sclmId=1836667772799598593
     about:
-      zh: 生猪出场价与玉米批发价之比，官方调控预案的口径。镜像 2026 年 8 月停更；发改委只以图片发布，暂无可机读的一手来源。
-      en: Hog ex-farm price over corn wholesale price, the caliber the official regulation plan uses. The mirror stopped in August 2026, and the NDRC publishes only images, so there is no machine-readable primary source yet.
+      zh: 生猪出场价与玉米批发价之比，官方调控预案的口径，低于 5:1 为过度下跌一级预警。每周三采价，2017 年 9 月起。
+      en: Hog ex-farm price over corn wholesale price, the caliber the official regulation plan uses, where below 5:1 is the first-level warning. Surveyed on Wednesdays, from September 2017.
 
   corn_price_county:
     publisher:
@@ -152,8 +152,8 @@ series:
       en: Computed here, from two prices in MARA's weekly 500-county report
     url: https://xmsyj.moa.gov.cn/jcyj/
     about:
-      zh: 同一份周报、同一采集日的生猪价 ÷ 玉米价。与发改委口径相关 0.996，平均低 0.26，所以不画发改委的 5:1 线。
-      en: Hog price over corn price, from the same weekly report and the same collection day. It correlates 0.996 with the NDRC ratio but runs 0.26 lower on average, so the NDRC's 5:1 line is not drawn on it.
+      zh: 同一份周报、同一采集日的生猪价 ÷ 玉米价。与发改委口径相关 0.99 以上，平均低 0.23，所以不画发改委的 5:1 线。
+      en: Hog price over corn price, from the same weekly report and the same collection day. It correlates above 0.99 with the NDRC ratio but runs 0.23 lower on average, so the NDRC's 5:1 line is not drawn on it.
 
   profit_per_head_est:
     publisher:

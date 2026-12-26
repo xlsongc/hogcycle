@@ -181,6 +181,11 @@ as stale. A known outage can be acknowledged with a deadline of at most 92
 days, after which the alarm returns on its own. See
 [ADR-0015](docs/adr/0015-acknowledged-outages-expire.md).
 
+All three tables now come from their publishers. The last, 发改委's 猪粮比价,
+is read from its price monitoring centre's own weekly report, which goes back
+to 2017 and agrees with the mirror on every one of the 309 weeks they share.
+See [ADR-0045](docs/adr/0045-the-hog-corn-ratio-from-its-publisher.md).
+
 Traps, all encoded in `sources.yaml`:
 
 - **Breeding sow inventory mixes three granularities in one column.**
@@ -212,8 +217,8 @@ Traps, all encoded in `sources.yaml`:
 Phase 2 is mostly done ([plan](docs/specs/2026-10-14-phase-2-upgrade.md),
 [what is left](docs/specs/2026-10-19-next-steps.md)). The pipeline runs
 config → fetch → bronze → validate → silver → gold → contract → static site,
-with 229 backend tests, the adapters among them over real captured
-payloads, and 24 for what the browser computes. 39
+with 286 backend tests, the adapters among them over real captured
+payloads, and 53 for what the browser computes. 39
 collected series and 5 derived ones are published in English and Chinese.
 
 - **Time travel.** Every page can stand on a past day and shows only what was
@@ -242,6 +247,5 @@ collected series and 5 derived ones are published in English and Chinese.
   seasonal and lag views on every series. Atom feeds, and every series as
   CSV and JSON with an index at `data/index.json`.
 
-Next: a machine-readable source for 发改委's 猪粮比价 before its
-acknowledgement lapses on 2026-12-31; then the verification layer the storage
-was built for, a backtest that reads only `published()`.
+Next: the verification layer the storage was built for, a backtest that reads
+only `published()`.
