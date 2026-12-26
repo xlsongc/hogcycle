@@ -164,6 +164,10 @@ value to suit a unit label.
 - **Nothing on a card is invented.** Every line on an overview card is a
   fact gold computed or a field the contract carries. A decorative number
   next to real ones makes the reader trust neither (ADR-0019).
+- **A choice among a few is a `Segmented`** (`components/Segmented.tsx`), in the
+  card of the chart it changes. Colour in prerendered markup is a `var()`:
+  `cssVar()` and `slotColor()` have no computed style to read there and
+  fall back to the first slot (ADR-0044).
 - **Direction is shown, not judged.** No red-for-down or green-for-up: the
   same move is good news to one reader and bad news to another, and red
   means "up" on a Chinese market screen.
@@ -250,3 +254,4 @@ so you do not have to re-derive them.
 | 0041 | One futures contract at a time (picker, its line among the others, its weeks; every contract's daily settles in `data/futures/lh_contracts.csv`); the market tier's page facts; the copy says what the numbers are, not what they are not |
 | 0042 | An interrupted local run is finished by the next one; akshare is pinned and its renames are mapped in the adapter; listed futures contracts are told by their places |
 | 0043 | A daily Claude session works the open issues (`docs/runbooks/repair.md`): mechanical faults are fixed and pushed, judgement goes to the owner; the local collector runs main's script |
+| 0044 | The number, the chart, then the words: one order for every single-series view, a chart carries its own controls, one `Segmented` control for every choice, round ticks, the latest value as a tag |
