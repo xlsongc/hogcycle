@@ -51,7 +51,11 @@ def world(tmp_path):
 
 
 def collect(remote: Path, clone: Path) -> subprocess.CompletedProcess:
+    # A machine with no git identity, as GitHub's runner is.
+    nobody = clone.parent / "gitconfig"
+    nobody.write_text("[user]\n\tuseConfigOnly = true\n")
     env = os.environ | {
+        "GIT_CONFIG_GLOBAL": str(nobody),
         "HOGCYCLE_REPO": str(remote),
         "HOGCYCLE_COLLECTOR_HOME": str(clone),
         "HOGCYCLE_AWAKE": "1",

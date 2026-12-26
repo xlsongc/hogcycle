@@ -62,13 +62,14 @@ if [[ ! -d "$HOME_DIR/.git" ]]; then
 fi
 cd "$HOME_DIR"
 
+# Set for every git command, not only the commits: a rebase onto the GitHub
+# run's push commits too, and a machine may have no identity of its own.
+export GIT_AUTHOR_NAME="hogcycle-local" GIT_AUTHOR_EMAIL="bot@users.noreply.github.com"
+export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
+
 has_new_data() {
   git add data/
   ! git diff --cached --quiet
-}
-commit_data() {
-  git -c user.name="hogcycle-local" -c user.email="bot@users.noreply.github.com" \
-    commit --quiet -m "$1"
 }
 
 # Finish what a killed run left (ADR-0042). The one of 2026-11-09 died between
@@ -83,7 +84,7 @@ if [[ -d .git/rebase-merge || -d .git/rebase-apply ]]; then
 fi
 git checkout --quiet main
 if has_new_data; then
-  commit_data "data: left by an interrupted run (local)"
+  git commit --quiet -m "data: left by an interrupted run (local)"
   log "committed what an interrupted run left: $(git show --stat --format= | tail -1)"
 fi
 git pull --quiet --rebase origin main
@@ -115,7 +116,7 @@ status=$?
 set -e
 
 if has_new_data; then
-  commit_data "data: $(date -u +%Y-%m-%d) (local)"
+  git commit --quiet -m "data: $(date -u +%Y-%m-%d) (local)"
 elif [[ "$(git rev-list --count origin/main..main)" -eq 0 ]]; then
   log "no change today"
   exit "$status"
