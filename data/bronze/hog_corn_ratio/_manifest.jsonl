@@ -67,3 +67,5 @@
 {"fetched_at": "2026-11-09T08:34:24.787236+00:00", "snapshot_id": "054670b8c42108845ef7d1c1ca16d2778b12d69f8bef85a1d22c3ed15e0d980c", "source": "akshare:futures_hog_supply:猪粮比价", "bytes": 12296, "new_content": false}
 {"fetched_at": "2026-12-26T09:37:33.260392+00:00", "snapshot_id": "054670b8c42108845ef7d1c1ca16d2778b12d69f8bef85a1d22c3ed15e0d980c", "source": "akshare:futures_hog_supply:猪粮比价", "bytes": 12296, "new_content": false}
 {"fetched_at": "2026-12-26T11:11:14.277136+00:00", "snapshot_id": "054670b8c42108845ef7d1c1ca16d2778b12d69f8bef85a1d22c3ed15e0d980c", "source": "akshare:futures_hog_supply:猪粮比价", "bytes": 12296, "new_content": false}
+{"fetched_at": "2026-12-26T11:45:10.772327+00:00", "snapshot_id": "f99b102de5fa44862126d7797024efcd14cca7754b7b106477caeb718fb1cb38", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 208787, "new_content": true}
+{"fetched_at": "2026-12-26T11:56:43.919659+00:00", "snapshot_id": "1d51c1fbad2cc2d3da777c13e4b3679380ac98dd1f5ff684a9cefbc49cbcdf49", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 13648, "new_content": true}
