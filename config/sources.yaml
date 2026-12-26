@@ -298,7 +298,7 @@ indicators:
     lo: 1.0
     hi: 25.0
     adapter: ndrc_weekly
-    reach: cn
+    reach: anywhere
     call: {report: hog_corn}
     extract: {value: 猪粮比价}
     notes: >

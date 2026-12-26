@@ -78,8 +78,9 @@ repeated a value over the holiday.
 - With the weeks since August the 500-county ratio runs 0.23 below this one on
   average over 252 weeks, not 0.26, and over the last year about level. The
   page's copy says 0.23. The warning band in `quality.py` is not moved.
-- `reach` is `cn` until a probe from a GitHub runner says otherwise
-  (ADR-0022).
+- `reach` is `anywhere`. The site answered a GitHub runner on 2026-12-26
+  (probe run 51944454969), so the series does not wait for the owner's
+  machine to be on (ADR-0022).
 - The mirror's 2023-10-04 row stays in silver and on the chart: one flat
   week, repeating a true value. Silver is not edited for it.
 - The same table prints 发改委's weekly 生猪出场价格 and 玉米批发价格. Only the
