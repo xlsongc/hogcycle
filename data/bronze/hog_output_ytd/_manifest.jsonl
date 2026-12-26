@@ -19,3 +19,4 @@
 {"fetched_at": "2026-11-07T08:30:07.447082+00:00", "snapshot_id": "e8d33cfd840e7a56eba6490193e15c2792948f84359512901134d13401e539b5", "source": "moa:moa_hog_release:生猪出栏", "bytes": 22142, "new_content": false}
 {"fetched_at": "2026-11-08T08:30:02.799971+00:00", "snapshot_id": "e8d33cfd840e7a56eba6490193e15c2792948f84359512901134d13401e539b5", "source": "moa:moa_hog_release:生猪出栏", "bytes": 22142, "new_content": false}
 {"fetched_at": "2026-11-09T08:34:24.787236+00:00", "snapshot_id": "e8d33cfd840e7a56eba6490193e15c2792948f84359512901134d13401e539b5", "source": "moa:moa_hog_release:生猪出栏", "bytes": 22142, "new_content": false}
+{"fetched_at": "2026-12-26T09:37:33.260392+00:00", "snapshot_id": "cead08be019e9348824b52867b7be2cdaa5a95444d81676a99a48ee44c7645da", "source": "moa:moa_hog_release:生猪出栏", "bytes": 20234, "new_content": true}

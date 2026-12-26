@@ -24,3 +24,4 @@
 {"fetched_at": "2026-11-07T08:30:07.447082+00:00", "snapshot_id": "24f75c0dbaf8e08ebe96e23e8efc05c8347eaad9c5139c4043468c93733290fa", "source": "moa_weekly:market:全国生猪平均价格", "bytes": 65323, "new_content": false}
 {"fetched_at": "2026-11-08T08:30:02.799971+00:00", "snapshot_id": "24f75c0dbaf8e08ebe96e23e8efc05c8347eaad9c5139c4043468c93733290fa", "source": "moa_weekly:market:全国生猪平均价格", "bytes": 65323, "new_content": false}
 {"fetched_at": "2026-11-09T08:34:24.787236+00:00", "snapshot_id": "24f75c0dbaf8e08ebe96e23e8efc05c8347eaad9c5139c4043468c93733290fa", "source": "moa_weekly:market:全国生猪平均价格", "bytes": 65323, "new_content": false}
+{"fetched_at": "2026-12-26T09:37:33.260392+00:00", "snapshot_id": "85542a87a8d5ec4a8b723e823d57ce3860364391675d49e99fc23def94527e71", "source": "moa_weekly:market:全国生猪平均价格", "bytes": 65412, "new_content": true}
