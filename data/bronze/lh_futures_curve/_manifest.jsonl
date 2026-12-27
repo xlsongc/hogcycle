@@ -18,3 +18,4 @@
 {"fetched_at": "2026-12-26T11:08:57.504314+00:00", "snapshot_id": "7f70dd27f19857331a3b9f4eef43f2fb9cf7899faa6acd079903623989fbda5f", "source": "futures_curve:LH:[1, 3, 5, 7, 9, 11]:settle", "bytes": 138446, "new_content": true}
 {"fetched_at": "2026-12-26T11:59:51.164273+00:00", "snapshot_id": "7f70dd27f19857331a3b9f4eef43f2fb9cf7899faa6acd079903623989fbda5f", "source": "futures_curve:LH:[1, 3, 5, 7, 9, 11]:settle", "bytes": 138446, "new_content": false}
 {"fetched_at": "2026-12-26T12:02:25.435413+00:00", "snapshot_id": "7f70dd27f19857331a3b9f4eef43f2fb9cf7899faa6acd079903623989fbda5f", "source": "futures_curve:LH:[1, 3, 5, 7, 9, 11]:settle", "bytes": 138446, "new_content": false}
+{"fetched_at": "2026-12-27T06:43:38.457556+00:00", "snapshot_id": "7f70dd27f19857331a3b9f4eef43f2fb9cf7899faa6acd079903623989fbda5f", "source": "futures_curve:LH:[1, 3, 5, 7, 9, 11]:settle", "bytes": 138446, "new_content": false}
