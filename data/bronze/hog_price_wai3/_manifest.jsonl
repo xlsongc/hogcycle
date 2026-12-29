@@ -69,3 +69,4 @@
 {"fetched_at": "2026-12-26T11:11:14.277136+00:00", "snapshot_id": "734fbf67421a7ef7b74e831073b3a8f84de507a0a4c959fd17044e3e96576afb", "source": "akshare:futures_hog_core:外三元", "bytes": 14534, "new_content": false}
 {"fetched_at": "2026-12-27T08:30:09.066966+00:00", "snapshot_id": "fdcb4fb9b0ab6db7f3c9ab0387b4a59b0b0407a4777f2c6634e843ff3942cea7", "source": "akshare:futures_hog_core:外三元", "bytes": 14533, "new_content": true}
 {"fetched_at": "2026-12-28T08:30:07.757174+00:00", "snapshot_id": "ab547d54c5aefdea4573e052d48797feb61e02d0aba1456c5d5763cacdf216b6", "source": "akshare:futures_hog_core:外三元", "bytes": 14532, "new_content": true}
+{"fetched_at": "2026-12-29T08:30:07.422727+00:00", "snapshot_id": "ab22d285abbde7b255e9072292f0d6acbdefc27aa99e7b6375794bbdfe009a54", "source": "akshare:futures_hog_core:外三元", "bytes": 14531, "new_content": true}
