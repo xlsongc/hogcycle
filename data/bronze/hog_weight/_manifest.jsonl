@@ -86,3 +86,4 @@
 {"fetched_at": "2026-12-27T06:43:38.457556+00:00", "snapshot_id": "9eeffa31d14cfefe939946bc3d0f25c7ca5a9b8530fadc4f8535c0f12a007c03", "source": "akshare:index_hog_spot_price:成交均重", "bytes": 110911, "new_content": false}
 {"fetched_at": "2026-12-28T07:34:39.777196+00:00", "snapshot_id": "6f363e493e38b18a869390169bcab8752d0f6a9b9e90096cdcca5ac49594ddfd", "source": "akshare:index_hog_spot_price:成交均重", "bytes": 111094, "new_content": true}
 {"fetched_at": "2026-12-29T07:48:27.881571+00:00", "snapshot_id": "6f363e493e38b18a869390169bcab8752d0f6a9b9e90096cdcca5ac49594ddfd", "source": "akshare:index_hog_spot_price:成交均重", "bytes": 111094, "new_content": false}
+{"fetched_at": "2026-12-30T07:28:39.392980+00:00", "snapshot_id": "6f363e493e38b18a869390169bcab8752d0f6a9b9e90096cdcca5ac49594ddfd", "source": "akshare:index_hog_spot_price:成交均重", "bytes": 111094, "new_content": false}
