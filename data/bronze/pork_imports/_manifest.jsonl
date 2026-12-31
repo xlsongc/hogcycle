@@ -27,3 +27,4 @@
 {"fetched_at": "2026-12-28T08:30:07.757174+00:00", "snapshot_id": "cead08be019e9348824b52867b7be2cdaa5a95444d81676a99a48ee44c7645da", "source": "moa:moa_hog_release:进口猪肉", "bytes": 20234, "new_content": false}
 {"fetched_at": "2026-12-29T08:30:07.422727+00:00", "snapshot_id": "39c827dd143b3b0848497c4e8b317041b3246b60318e41056fe2d0e3e988dc7d", "source": "moa:moa_hog_release:进口猪肉", "bytes": 24804, "new_content": true}
 {"fetched_at": "2026-12-30T08:36:13.316587+00:00", "snapshot_id": "39c827dd143b3b0848497c4e8b317041b3246b60318e41056fe2d0e3e988dc7d", "source": "moa:moa_hog_release:进口猪肉", "bytes": 24804, "new_content": false}
+{"fetched_at": "2026-12-31T08:30:09.437532+00:00", "snapshot_id": "39c827dd143b3b0848497c4e8b317041b3246b60318e41056fe2d0e3e988dc7d", "source": "moa:moa_hog_release:进口猪肉", "bytes": 24804, "new_content": false}
