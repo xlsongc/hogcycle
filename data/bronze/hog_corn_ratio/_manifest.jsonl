@@ -76,3 +76,4 @@
 {"fetched_at": "2026-12-30T07:28:39.392980+00:00", "snapshot_id": "6ee591a3d6aea7caca91f8c2fa33a581bd4243755ce0cf0ff8fe3beb65afb23b", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 9160, "new_content": false}
 {"fetched_at": "2026-12-31T07:32:38.420509+00:00", "snapshot_id": "6ee591a3d6aea7caca91f8c2fa33a581bd4243755ce0cf0ff8fe3beb65afb23b", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 9160, "new_content": false}
 {"fetched_at": "2027-01-01T07:45:37.336621+00:00", "snapshot_id": "a92b14c6396a6f8a299d9bfcd7ae60284ff1e42bffe3d06cece2d381234bb2a6", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 9163, "new_content": true}
+{"fetched_at": "2027-01-02T07:20:50.159982+00:00", "snapshot_id": "a92b14c6396a6f8a299d9bfcd7ae60284ff1e42bffe3d06cece2d381234bb2a6", "source": "ndrc_weekly:hog_corn:猪粮比价", "bytes": 9163, "new_content": false}
